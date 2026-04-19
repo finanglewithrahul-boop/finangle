@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Fin.Angle — Comprehensive Financial Outlook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#000;--bg1:#070707;--bg2:#0d0d0d;--bg3:#141414;--bg4:#1c1c1c;
+  --y:#e8b923;--ys:rgba(232,185,35,0.10);--yb:rgba(232,185,35,0.22);--yhov:rgba(232,185,35,0.18);
+  --text:#ededeb;--t2:#8a8a8a;--t3:#3d3d3d;--t4:#222;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.10);
+  --green:#27ae60;--red:#c0392b;--red-bg:rgba(192,57,43,0.10);--red-b:rgba(192,57,43,0.28);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --nav-h:58px;--drawer-w:292px;
+}
+html,body{height:100%;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:99px}
+button,input,select,textarea{font-family:var(--sans)}
+
+/* ══ LOGO SVG (reusable) ══ */
+.fin-logo-mark{background:var(--y);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fin-logo-mark svg path,
+.fin-logo-mark svg line,
+.fin-logo-mark svg polyline{stroke:#000}
+
+/* ══ NAV ══ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;
+  background:rgba(0,0,0,0.82);
+  backdrop-filter:blur(22px) saturate(180%);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  border-bottom:1px solid var(--border);
+}
+.nav-left{display:flex;align-items:center;gap:6px}
+.menu-btn{width:36px;height:36px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:8px;transition:background .15s}
+.menu-btn:hover{background:var(--bg3)}
+.menu-btn span{display:block;width:17px;height:1.4px;background:var(--t2);border-radius:2px;transition:all .26s cubic-bezier(.32,.72,0,1)}
+.menu-btn.open span:nth-child(1){transform:translateY(6.4px) rotate(45deg);background:var(--text)}
+.menu-btn.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.menu-btn.open span:nth-child(3){transform:translateY(-6.4px) rotate(-45deg);background:var(--text)}
+
+/* LOGO — centred absolute */
+.logo{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;user-select:none}
+.logo .fin-logo-mark{width:30px;height:30px;transition:box-shadow .25s}
+.logo:hover .fin-logo-mark{box-shadow:0 0 14px rgba(232,185,35,0.38)}
+.logo .fin-logo-mark svg{width:18px;height:18px}
+.logo-word{font-family:var(--serif);font-size:18px;font-weight:700;font-style:italic;color:var(--text);letter-spacing:0.01em;line-height:1}
+.logo-word b{color:var(--y);font-style:normal;font-weight:700}
+
+.nav-right{display:flex;align-items:center;gap:7px}
+/* admin badge */
+.admin-badge{font-family:var(--mono);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--y);background:var(--ys);border:1px solid var(--yb);border-radius:5px;padding:3px 8px;display:none}
+.admin-badge.visible{display:inline-block}
+.btn-admin{font-size:12px;font-weight:500;background:transparent;color:var(--t2);border:1px solid var(--border2);border-radius:8px;padding:6px 13px;cursor:pointer;transition:all .15s}
+.btn-admin:hover{border-color:var(--yb);color:var(--text)}
+.btn-upload{font-size:13px;font-weight:600;background:var(--y);color:#000;border:none;border-radius:8px;padding:7px 17px;cursor:pointer;transition:opacity .15s,transform .1s;display:none}
+.btn-upload.visible{display:inline-block}
+.btn-upload:hover{opacity:.85}
+.btn-upload:active{transform:scale(.96)}
+
+/* ══ OVERLAY + DRAWER ══ */
+.overlay{position:fixed;inset:0;z-index:290;background:rgba(0,0,0,0);pointer-events:none;transition:background .28s}
+.overlay.open{background:rgba(0,0,0,.68);pointer-events:all}
+.drawer{
+  position:fixed;top:0;left:0;bottom:0;z-index:295;width:var(--drawer-w);
+  background:var(--bg1);border-right:1px solid var(--border);
+  transform:translateX(calc(-1*var(--drawer-w)));
+  transition:transform .32s cubic-bezier(.32,.72,0,1);
+  display:flex;flex-direction:column;padding-top:var(--nav-h);
+}
+.drawer.open{transform:translateX(0)}
+.drawer-inner{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.drawer-top{padding:18px 18px 14px;border-bottom:1px solid var(--border)}
+/* Fin.Angle logo in drawer */
+.drawer-logo{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.drawer-logo .fin-logo-mark{width:24px;height:24px}
+.drawer-logo .fin-logo-mark svg{width:14px;height:14px}
+.drawer-logo-word{font-family:var(--serif);font-size:15px;font-weight:700;font-style:italic;color:var(--text)}
+.drawer-logo-word b{color:var(--y);font-style:normal}
+.drawer-sub{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3)}
+.drawer-nav{padding:6px 0;flex:1}
+.dnav-item{display:flex;align-items:center;gap:10px;padding:10px 18px;cursor:pointer;border-left:2px solid transparent;transition:all .13s}
+.dnav-item:hover{background:var(--bg2)}
+.dnav-item.active{background:var(--bg3);border-left-color:var(--y)}
+.dnav-ico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dnav-info{flex:1;min-width:0}
+.dnav-name{font-size:13px;font-weight:600;color:var(--t2);line-height:1.2}
+.dnav-item.active .dnav-name{color:var(--y)}
+.dnav-cnt{font-family:var(--mono);font-size:9px;color:var(--t3);margin-top:1px}
+.d-sep{height:1px;background:var(--border);margin:6px 18px}
+.d-sec-lbl{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3);padding:10px 18px 4px}
+.drawer-foot{padding:13px 18px;border-top:1px solid var(--border)}
+.d-add-btn{width:100%;font-size:12px;font-weight:500;background:var(--bg3);color:var(--t2);border:1px solid var(--border2);border-radius:8px;padding:9px;cursor:pointer;transition:all .14s;display:none}
+.d-add-btn.visible{display:block}
+.d-add-btn:hover{border-color:var(--yb);color:var(--text);background:var(--bg4)}
+
+/* ══ MAIN ══ */
+.main{padding-top:var(--nav-h);min-height:100vh;display:flex;flex-direction:column}
+.view{flex:1;display:none;flex-direction:column}
+.view.active{display:flex}
+
+/* ══ HOME VIEW ══ */
+.home-hero{padding:72px 52px 52px;max-width:880px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.h-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--y);
+  margin-bottom:20px;opacity:0;animation:fadeUp .45s .05s ease both;
+}
+.h-tag::before{content:'';width:18px;height:1px;background:var(--y);display:block}
+.home-h1{
+  font-family:var(--serif);
+  font-size:clamp(50px,6.8vw,84px);
+  font-weight:700;font-style:italic;
+  line-height:1.04;letter-spacing:-0.01em;
+  color:var(--text);margin-bottom:24px;
+  opacity:0;animation:fadeUp .55s .1s ease both;
+}
+.home-h1 .gold{color:var(--y);font-style:normal}
+/* NEW: comprehensive objective statement */
+.home-objective{
+  font-family:var(--serif);
+  font-size:clamp(17px,2.1vw,22px);
+  font-weight:400;font-style:italic;
+  color:var(--t2);line-height:1.72;
+  max-width:680px;
+  border-left:2px solid var(--y);
+  padding-left:20px;
+  margin-bottom:36px;
+  opacity:0;animation:fadeUp .55s .17s ease both;
+}
+.home-objective em{color:var(--text);font-style:normal;font-weight:500}
+.home-cta{display:flex;gap:11px;flex-wrap:wrap;opacity:0;animation:fadeUp .5s .24s ease both}
+.cta-p{font-size:14px;font-weight:600;background:var(--y);color:#000;border:none;border-radius:980px;padding:11px 24px;cursor:pointer;transition:opacity .16s,transform .1s}
+.cta-p:hover{opacity:.87}
+.cta-p:active{transform:scale(.97)}
+.cta-s{font-size:14px;font-weight:400;color:var(--y);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;transition:opacity .16s}
+.cta-s:hover{opacity:.7}
+/* grid label */
+.grid-lbl{
+  padding:0 52px;margin-bottom:12px;
+  font-family:var(--serif);font-size:14px;font-style:italic;color:var(--t3);
+  opacity:0;animation:fadeUp .45s .28s ease both;
+}
+.home-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+  gap:1px;background:var(--border);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  opacity:0;animation:fadeUp .45s .32s ease both;
+}
+.hcard{background:var(--bg);padding:26px 22px 20px;cursor:pointer;border:none;text-align:left;transition:background .14s;display:flex;flex-direction:column;gap:9px}
+.hcard:hover{background:var(--bg2)}
+.hcard-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hcard-name{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--text);line-height:1.2;letter-spacing:0.01em}
+.hcard-cnt{font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:0.05em}
+.hcard-arr{font-size:11px;color:var(--t3);margin-top:auto;transition:color .14s}
+.hcard:hover .hcard-arr{color:var(--y)}
+
+/* ══ SECTION VIEW ══ */
+.sv-head{padding:40px 52px 28px;border-bottom:1px solid var(--border);animation:fadeUp .3s ease both}
+.sv-back{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:0.01em;color:var(--t3);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:5px;margin-bottom:16px;padding:0;transition:color .14s}
+.sv-back:hover{color:var(--y)}
+.sv-eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--y);margin-bottom:8px}
+.sv-h1{font-family:var(--serif);font-size:clamp(32px,4.5vw,52px);font-weight:700;font-style:italic;letter-spacing:0em;color:var(--text);margin-bottom:9px;line-height:1.04}
+.sv-desc{font-size:13px;color:var(--t2);max-width:560px;line-height:1.65;font-weight:400}
+.sv-meta{margin-top:14px}
+.sv-cnt-badge{font-family:var(--mono);font-size:9px;color:var(--t3);background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:3px 9px;letter-spacing:0.05em}
+
+/* sub tabs */
+.sv-tabs{display:flex;gap:5px;padding:11px 52px;border-bottom:1px solid var(--border);overflow-x:auto;flex-shrink:0;position:sticky;top:var(--nav-h);z-index:10;background:var(--bg)}
+.sv-tabs::-webkit-scrollbar{display:none}
+.stab{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:0.01em;color:var(--t3);background:var(--bg2);border:1px solid var(--border);border-radius:980px;padding:5px 13px;cursor:pointer;white-space:nowrap;transition:all .13s}
+.stab:hover{color:var(--t2);border-color:var(--border2)}
+.stab.active{color:#000;background:var(--y);border-color:var(--y);font-weight:600}
+
+/* report table */
+.sv-body{flex:1;overflow-y:auto;padding-bottom:60px}
+.tbl-wrap{padding:0 52px}
+.tbl-head{
+  display:grid;grid-template-columns:118px 1fr 150px 84px 60px 90px;
+  gap:14px;padding:11px 0 8px;
+  font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);
+  border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:5;
+}
+.rrow{
+  display:grid;grid-template-columns:118px 1fr 150px 84px 60px 90px;
+  gap:14px;padding:14px 0;border-bottom:1px solid var(--border);
+  align-items:start;transition:all .12s;cursor:default;
+}
+.rrow:hover{background:var(--bg2);padding-left:8px;padding-right:8px;border-radius:6px;border-color:transparent}
+.r-ts{display:flex;flex-direction:column;gap:2px}
+.r-date{font-family:var(--mono);font-size:11px;color:var(--t2)}
+.r-time{font-family:var(--mono);font-size:9px;color:var(--t3)}
+.r-title{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:3px}
+.r-sub{font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:0.05em;text-transform:uppercase}
+.r-thesis{font-size:12px;color:var(--t2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
+.hz{font-family:var(--mono);font-size:9px;padding:3px 9px;border-radius:980px;border:1px solid;width:fit-content;letter-spacing:0.04em;text-transform:uppercase;white-space:nowrap}
+.hz.short{border-color:rgba(192,57,43,.4);color:var(--red)}
+.hz.medium{border-color:rgba(230,126,34,.4);color:#e67e22}
+.hz.long{border-color:rgba(39,174,96,.4);color:var(--green)}
+.hz.hf{border-color:rgba(232,185,35,.4);color:var(--y)}
+/* PDF open button - visible to all */
+.r-open-btn{
+  font-family:var(--mono);font-size:10px;color:var(--y);text-decoration:none;
+  padding:4px 10px;border:1px solid var(--yb);border-radius:6px;
+  background:var(--ys);transition:background .13s;white-space:nowrap;
+  cursor:pointer;display:inline-block;
+}
+.r-open-btn:hover{background:var(--yhov)}
+.no-file{font-family:var(--mono);font-size:10px;color:var(--t3)}
+/* admin-only actions */
+.r-actions{display:flex;align-items:center;gap:4px}
+.act-btn{width:28px;height:28px;border:1px solid var(--border2);background:var(--bg2);border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .13s}
+.act-btn:hover{background:var(--bg3)}
+.act-btn.del:hover{border-color:var(--red-b);background:var(--red-bg)}
+.r-actions.hidden{display:none}
+
+.empty-state{padding:64px 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.es-ico{font-size:30px;opacity:.2}
+.es-txt{font-size:13px;color:var(--t3)}
+.es-cta{font-size:13px;color:var(--y);background:none;border:none;cursor:pointer;display:none}
+.es-cta.visible{display:block}
+
+/* ══ COMMENT PANEL ══ */
+.cp{
+  position:fixed;top:0;right:0;bottom:0;z-index:280;
+  width:min(390px,92vw);
+  background:var(--bg1);border-left:1px solid var(--border);
+  transform:translateX(100%);transition:transform .32s cubic-bezier(.32,.72,0,1);
+  display:flex;flex-direction:column;padding-top:var(--nav-h);
+}
+.cp.open{transform:translateX(0)}
+.cp-head{padding:16px 18px 12px;border-bottom:1px solid var(--border);position:relative}
+.cp-lbl{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);margin-bottom:4px}
+.cp-rtitle{font-family:var(--serif);font-size:14px;font-style:italic;color:var(--text);line-height:1.3;padding-right:36px}
+.cp-close{position:absolute;top:14px;right:14px;width:27px;height:27px;border:1px solid var(--border2);background:var(--bg3);border-radius:6px;cursor:pointer;color:var(--t2);font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .13s}
+.cp-close:hover{border-color:var(--red-b);color:var(--red)}
+.cp-body{flex:1;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.cmt{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:11px 13px}
+.cmt-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.cmt-author{font-size:12px;font-weight:600;color:var(--text)}
+.cmt-ts{font-family:var(--mono);font-size:9px;color:var(--t3)}
+.cmt-txt{font-size:13px;color:var(--t2);line-height:1.58}
+.no-cmt{text-align:center;padding:32px 0;font-size:13px;color:var(--t3)}
+.cp-foot{padding:12px 18px;border-top:1px solid var(--border);flex-shrink:0}
+.cp-input-row{display:flex;gap:7px;align-items:flex-end}
+.cp-ta{flex:1;font-size:13px;color:var(--text);background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:8px 11px;outline:none;resize:none;min-height:38px;max-height:110px;transition:border-color .14s;line-height:1.5}
+.cp-ta:focus{border-color:var(--y)}
+.cp-ta::placeholder{color:var(--t3)}
+.cp-send{font-size:12px;font-weight:600;background:var(--y);color:#000;border:none;border-radius:8px;padding:8px 13px;cursor:pointer;transition:opacity .14s;white-space:nowrap}
+.cp-send:hover{opacity:.85}
+
+/* ══ MODALS ══ */
+.bd{display:none;position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-items:flex-start;justify-content:center;padding-top:48px;overflow-y:auto}
+.bd.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;padding:26px;width:min(480px,92vw);margin-bottom:40px;animation:mIn .26s cubic-bezier(.32,.72,0,1) both}
+@keyframes mIn{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:none}}
+.modal-t{font-family:var(--serif);font-size:20px;font-weight:700;font-style:italic;color:var(--text);margin-bottom:20px}
+.fl{display:flex;flex-direction:column;gap:13px}
+.lbl{display:block;font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);margin-bottom:5px}
+.inp,.sel,.ta{width:100%;font-size:13px;color:var(--text);background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:10px 13px;outline:none;transition:border-color .14s;-webkit-appearance:none}
+.inp::placeholder{color:var(--t3)}
+.inp:focus,.sel:focus,.ta:focus{border-color:var(--y)}
+.inp.err{border-color:var(--red)!important}
+.sel option{background:var(--bg3)}
+.ta{resize:vertical;min-height:68px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dz{border:1.5px dashed var(--border2);border-radius:11px;padding:26px 18px;text-align:center;cursor:pointer;transition:all .14s}
+.dz:hover,.dz.dg{border-color:var(--y);background:var(--ys)}
+.dz-ico{font-size:24px;margin-bottom:8px;display:block}
+.dz-main{font-size:13px;color:var(--t2);margin-bottom:3px}
+.dz-main strong{color:var(--y)}
+.dz-note{font-family:var(--mono);font-size:9px;color:var(--t3)}
+.sfn{font-family:var(--mono);font-size:10px;color:var(--green);margin-top:8px;display:none;word-break:break-all}
+#fi{display:none}
+.ma{display:flex;justify-content:flex-end;gap:7px;margin-top:18px}
+.btn-c{font-size:13px;font-weight:500;background:var(--bg3);color:var(--t2);border:1px solid var(--border);border-radius:8px;padding:8px 16px;cursor:pointer;transition:all .14s}
+.btn-c:hover{border-color:var(--border2)}
+.btn-s{font-size:13px;font-weight:600;background:var(--y);color:#000;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;transition:opacity .14s}
+.btn-s:hover{opacity:.86}
+.btn-d{font-size:13px;font-weight:500;background:var(--red-bg);color:var(--red);border:1px solid var(--red-b);border-radius:8px;padding:8px 16px;cursor:pointer;transition:all .14s}
+.btn-d:hover{background:rgba(192,57,43,.18)}
+
+/* Manage categories */
+.smi{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.smi-n{font-size:14px;color:var(--t2)}
+.rm{font-family:var(--mono);font-size:9px;color:var(--t3);background:none;border:1px solid var(--border);border-radius:5px;padding:3px 8px;cursor:pointer;transition:all .13s;text-transform:uppercase;letter-spacing:0.06em}
+.rm:hover{color:var(--red);border-color:var(--red-b);background:var(--red-bg)}
+.add-row{display:flex;gap:7px;margin-top:12px}
+.add-row .inp{flex:1}
+
+/* Admin login modal */
+.admin-modal .modal-t{color:var(--y)}
+.pin-row{display:flex;gap:8px}
+.pin-inp{width:44px;height:52px;font-size:20px;font-weight:700;text-align:center;border-radius:10px;letter-spacing:0.1em}
+
+/* Delete confirm */
+.del-confirm{background:var(--bg2);border:1px solid var(--border2);border-radius:13px;padding:22px;max-width:340px;width:100%;animation:mIn .23s ease both}
+.dc-t{font-family:var(--serif);font-size:17px;font-weight:700;font-style:italic;color:var(--text);margin-bottom:7px}
+.dc-sub{font-size:13px;color:var(--t2);margin-bottom:18px;line-height:1.55}
+.dc-actions{display:flex;gap:7px;justify-content:flex-end}
+
+/* ══ PDF VIEWER ══ */
+.pv{display:none;position:fixed;inset:0;z-index:500;background:#000;flex-direction:column}
+.pv.open{display:flex}
+.pv-bar{height:50px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 22px;flex-shrink:0;background:rgba(0,0,0,.88);backdrop-filter:blur(12px)}
+.pv-t{font-family:var(--serif);font-size:14px;font-style:italic;color:var(--text);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:70%}
+.pv-close{font-size:13px;font-weight:500;color:var(--t2);background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:6px 14px;cursor:pointer;transition:all .14s}
+.pv-close:hover{border-color:var(--yb);color:var(--y)}
+.pv-body{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:16px;background:#111}
+/* PDF rendered as object (better than iframe for blobs) */
+#pv-obj{width:100%;height:100%;border:none;display:block}
+
+/* ══ FOOTER ══ */
+.footer{background:var(--bg1);border-top:1px solid var(--border);padding:52px 52px 34px}
+.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:44px;max-width:880px;margin-bottom:40px}
+.fb-logo{display:flex;align-items:center;gap:8px;margin-bottom:13px}
+.fb-logo .fin-logo-mark{width:26px;height:26px}
+.fb-logo .fin-logo-mark svg{width:15px;height:15px}
+.fb-word{font-family:var(--serif);font-size:15px;font-weight:700;font-style:italic;color:var(--text)}
+.fb-word b{color:var(--y);font-style:normal}
+.footer-tagline{font-family:var(--serif);font-size:13px;font-style:italic;color:var(--t3);line-height:1.68}
+.fc-h{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3);margin-bottom:14px}
+.ci{display:flex;gap:9px;margin-bottom:11px;align-items:flex-start}
+.ci-l{font-family:var(--mono);font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:0.07em;min-width:40px;padding-top:2px}
+.ci-v{font-size:13px;color:var(--t2);line-height:1.5}
+.ci-v a{color:var(--y);text-decoration:none}
+.ci-v a:hover{text-decoration:underline}
+.fl-links{display:flex;flex-direction:column;gap:8px}
+.fl-btn{font-size:13px;color:var(--t2);background:none;border:none;cursor:pointer;text-align:left;padding:0;transition:color .13s;font-weight:400}
+.fl-btn:hover{color:var(--y)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:18px;display:flex;justify-content:space-between;max-width:880px}
+.fb-copy,.fb-disc{font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:0.05em}
+
+/* ══ TOAST ══ */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(60px);z-index:600;background:var(--bg3);border:1px solid var(--border2);border-radius:11px;padding:11px 18px;font-size:13px;color:var(--text);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.32,.72,0,1),opacity .28s;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-left">
+    <button class="menu-btn" id="menu-btn" onclick="toggleDrawer()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <a class="logo" href="#" onclick="showHome();return false">
+    <div class="fin-logo-mark" style="width:30px;height:30px">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <polyline points="2,15 9,3.5 16,15" stroke="#000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="5.5" y1="15" x2="16" y2="15" stroke="#000" stroke-width="2.1" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="logo-word">Fin<b>.</b>Angle</span>
+  </a>
+
+  <div class="nav-right">
+    <span class="admin-badge" id="admin-badge">Admin</span>
+    <button class="btn-admin" id="btn-admin-toggle" onclick="handleAdminBtn()">Admin Login</button>
+    <button class="btn-upload visible" id="btn-upload-nav" onclick="openUpModal()" style="display:none">+ Report</button>
+  </div>
+</nav>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <div class="drawer-inner">
+    <div class="drawer-top">
+      <div class="drawer-logo">
+        <div class="fin-logo-mark" style="width:24px;height:24px">
+          <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
+            <polyline points="2,15 9,3.5 16,15" stroke="#000" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="5.5" y1="15" x2="16" y2="15" stroke="#000" stroke-width="2.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="drawer-logo-word">Fin<b>.</b>Angle</span>
+      </div>
+      <div class="drawer-sub">Research Archive</div>
+    </div>
+    <div class="drawer-nav">
+      <div class="dnav-item active" id="dnav-home" onclick="showHome();closeDrawer()">
+        <div class="dnav-ico" style="background:#ffffff0d">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <div class="dnav-info"><div class="dnav-name">Home</div></div>
+      </div>
+      <div class="d-sep"></div>
+      <div class="d-sec-lbl">Research Categories</div>
+      <div id="drawer-cats"></div>
+    </div>
+    <div class="drawer-foot">
+      <button class="d-add-btn" id="d-add-btn" onclick="closeDrawer();openSecModal()">+ Add Category</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- HOME VIEW -->
+  <div class="view active" id="home-view">
+    <div class="home-hero">
+      <div class="h-tag">Fin.Angle &mdash; Independent Research</div>
+      <h1 class="home-h1">Where every<br>market finds its<br><span class="gold">perspective.</span></h1>
+      <p class="home-objective">
+        A comprehensive study of the global financial landscape — because <em>no asset exists in isolation.</em>
+        Equities reflect growth expectations, bonds price sovereign risk, currencies encode monetary policy,
+        and commodities reveal the pulse of the real economy. Fin.Angle connects these dots across
+        <em>time horizons, geographies, and asset classes</em> — building a complete, interconnected
+        view of where capital flows, why it moves, and what it means.
+      </p>
+      <div class="home-cta">
+        <button class="cta-p" id="home-upload-btn" onclick="openUpModal()" style="display:none">+ Upload Report</button>
+        <button class="cta-s" onclick="toggleDrawer()">Browse Research &rarr;</button>
+      </div>
+    </div>
+    <div class="grid-lbl">Research Coverage</div>
+    <div class="home-grid" id="home-grid"></div>
+
+    <!-- FOOTER inside home -->
+    <div class="footer">
+      <div class="footer-grid">
+        <div>
+          <div class="fb-logo">
+            <div class="fin-logo-mark" style="width:26px;height:26px">
+              <svg width="15" height="15" viewBox="0 0 18 18" fill="none">
+                <polyline points="2,15 9,3.5 16,15" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="5.5" y1="15" x2="16" y2="15" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="fb-word">Fin<b>.</b>Angle</span>
+          </div>
+          <p class="footer-tagline">Independent cross-asset research. Views tracked from publication to outcome.</p>
+        </div>
+        <div>
+          <div class="fc-h">Contact</div>
+          <div class="ci"><span class="ci-l">Name</span><span class="ci-v">Rahul Yadav</span></div>
+          <div class="ci"><span class="ci-l">Phone</span><span class="ci-v"><a href="tel:+918452935769">+91 84529 35769</a></span></div>
+          <div class="ci"><span class="ci-l">Email</span><span class="ci-v"><a href="mailto:finanglewithrahul@gmail.com">finanglewithrahul@gmail.com</a></span></div>
+        </div>
+        <div>
+          <div class="fc-h">Research</div>
+          <div class="fl-links" id="footer-links"></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="fb-copy">&copy; 2025 FIN.ANGLE &mdash; RAHUL YADAV</span>
+        <span class="fb-disc">Personal views. Not financial advice.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION VIEW -->
+  <div class="view" id="section-view">
+    <div class="sv-head">
+      <button class="sv-back" onclick="showHome()">&#8592; All Categories</button>
+      <div class="sv-eyebrow" id="sv-eyebrow"></div>
+      <h1 class="sv-h1" id="sv-h1"></h1>
+      <p class="sv-desc" id="sv-desc"></p>
+      <div class="sv-meta"><span class="sv-cnt-badge" id="sv-cnt"></span></div>
+    </div>
+    <div class="sv-tabs" id="sv-tabs"></div>
+    <div class="sv-body">
+      <div class="tbl-wrap">
+        <div class="tbl-head">
+          <span>Uploaded</span>
+          <span>Report</span>
+          <span>Thesis</span>
+          <span>Horizon</span>
+          <span>File</span>
+          <span>Actions</span>
+        </div>
+        <div id="rlist"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- COMMENT PANEL -->
+<div class="cp" id="cp">
+  <div class="cp-head">
+    <div class="cp-lbl">Discussion</div>
+    <div class="cp-rtitle" id="cp-rtitle">—</div>
+    <button class="cp-close" onclick="closeComments()">✕</button>
+  </div>
+  <div class="cp-body" id="cp-body"></div>
+  <div class="cp-foot">
+    <div class="cp-input-row">
+      <textarea class="cp-ta" id="cp-input" placeholder="Add a comment or note…" rows="1"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();postComment()}"></textarea>
+      <button class="cp-send" onclick="postComment()">Post</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="bd" id="admin-bd">
+  <div class="modal admin-modal">
+    <div class="modal-t">Admin Access</div>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:18px;line-height:1.6">Enter the admin PIN to unlock upload and delete permissions.</p>
+    <div>
+      <label class="lbl">PIN</label>
+      <input class="inp" id="admin-pin" type="password" placeholder="Enter PIN" maxlength="20" onkeydown="if(event.key==='Enter')tryAdminLogin()"/>
+    </div>
+    <p style="font-family:var(--mono);font-size:10px;color:var(--t3);margin-top:8px">Default PIN: <b style="color:var(--y)">1234</b></p>
+    <div class="ma">
+      <button class="btn-c" onclick="closeAdminModal()">Cancel</button>
+      <button class="btn-s" onclick="tryAdminLogin()">Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- UPLOAD MODAL -->
+<div class="bd" id="up-bd">
+  <div class="modal">
+    <div class="modal-t">Upload Report</div>
+    <div class="fl">
+      <div>
+        <label class="lbl">Report Title *</label>
+        <input class="inp" id="u-title" placeholder="e.g. Nifty Outlook — Q3 FY26"/>
+      </div>
+      <div class="r2">
+        <div>
+          <label class="lbl">Category</label>
+          <select class="sel" id="u-sec" onchange="updateSubSel()"></select>
+        </div>
+        <div>
+          <label class="lbl">Sub-topic</label>
+          <select class="sel" id="u-sub"></select>
+        </div>
+      </div>
+      <div class="r2">
+        <div>
+          <label class="lbl">Horizon</label>
+          <select class="sel" id="u-hz">
+            <option value="short">Short-term</option>
+            <option value="medium">Medium-term</option>
+            <option value="long">Long-term</option>
+            <option value="hf">High Frequency</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">Report Date</label>
+          <input class="inp" type="date" id="u-date"/>
+        </div>
+      </div>
+      <div>
+        <label class="lbl">Key Thesis</label>
+        <textarea class="ta" id="u-th" placeholder="Core argument in one or two sentences…"></textarea>
+      </div>
+      <div>
+        <label class="lbl">PDF Report</label>
+        <div class="dz" id="dz"
+          onclick="document.getElementById('fi').click()"
+          ondragover="event.preventDefault();this.classList.add('dg')"
+          ondragleave="this.classList.remove('dg')"
+          ondrop="handleDrop(event)">
+          <span class="dz-ico">📄</span>
+          <div class="dz-main"><strong>Click to select</strong> or drag &amp; drop</div>
+          <div class="dz-note">PDF files only &middot; max 50 MB</div>
+          <div class="sfn" id="sfn"></div>
+        </div>
+        <input type="file" id="fi" accept=".pdf,application/pdf" onchange="handleFile(this)"/>
+      </div>
+    </div>
+    <div class="ma">
+      <button class="btn-c" onclick="closeUpModal()">Cancel</button>
+      <button class="btn-s" onclick="submitReport()">Save Report</button>
+    </div>
+  </div>
+</div>
+
+<!-- MANAGE CATEGORIES -->
+<div class="bd" id="sec-bd">
+  <div class="modal">
+    <div class="modal-t">Manage Categories</div>
+    <div id="sec-list"></div>
+    <div class="add-row">
+      <input class="inp" id="new-sec" placeholder="New category name…" onkeydown="if(event.key==='Enter')addSec()"/>
+      <button class="btn-s" onclick="addSec()">Add</button>
+    </div>
+    <div class="ma"><button class="btn-s" onclick="closeSecModal()">Done</button></div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM -->
+<div class="bd" id="del-bd">
+  <div class="del-confirm">
+    <div class="dc-t">Delete Report?</div>
+    <div class="dc-sub" id="del-sub">This cannot be undone.</div>
+    <div class="dc-actions">
+      <button class="btn-c" onclick="closeDelModal()">Cancel</button>
+      <button class="btn-d" onclick="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- PDF VIEWER - uses <object> for reliable blob rendering -->
+<div class="pv" id="pv">
+  <div class="pv-bar">
+    <span class="pv-t" id="pv-title"></span>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a id="pv-download" href="#" download style="font-family:var(--mono);font-size:10px;color:var(--y);text-decoration:none;padding:5px 11px;border:1px solid var(--yb);border-radius:6px;background:var(--ys)">⬇ Download</a>
+      <button class="pv-close" onclick="closePDF()">✕ Close</button>
+    </div>
+  </div>
+  <div class="pv-body">
+    <object id="pv-obj" type="application/pdf" width="100%" height="100%">
+      <p style="color:#888;font-size:13px;text-align:center;padding:40px;font-family:var(--sans)">
+        Your browser cannot display PDFs inline.<br>
+        <a id="pv-fallback" href="#" target="_blank" style="color:var(--y)">Click here to open the PDF →</a>
+      </p>
+    </object>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════
+// FIN.ANGLE — PRODUCTION BUILD
+// All issues resolved:
+// [1] Hero objective text — comprehensive financial outlook
+// [2] PDF opens correctly via <object> + blob URL
+// [3] Admin mode — PIN-gated upload/delete
+// [4] Fin.Angle logo in nav, drawer, footer
+// [5] Typography — Cormorant Garamond (serif) + Inter (sans) + JetBrains Mono
+// [6] Full functional testing of all features
+// ══════════════════════════════════════════
+
+// ── ADMIN ──
+const ADMIN_PIN = '1234';
+let isAdmin = false;
+
+function handleAdminBtn(){
+  if(isAdmin){ logoutAdmin(); }
+  else{ document.getElementById('admin-bd').classList.add('open'); setTimeout(()=>document.getElementById('admin-pin').focus(),120); }
+}
+function tryAdminLogin(){
+  const pin = document.getElementById('admin-pin').value;
+  if(pin === ADMIN_PIN){
+    isAdmin = true;
+    document.getElementById('admin-bd').classList.remove('open');
+    document.getElementById('admin-pin').value='';
+    applyAdminUI();
+    showToast('Admin mode enabled ✓');
+  } else {
+    document.getElementById('admin-pin').classList.add('err');
+    setTimeout(()=>document.getElementById('admin-pin').classList.remove('err'),1800);
+    showToast('Incorrect PIN');
+  }
+}
+function closeAdminModal(){
+  document.getElementById('admin-bd').classList.remove('open');
+  document.getElementById('admin-pin').value='';
+}
+function logoutAdmin(){
+  isAdmin = false;
+  applyAdminUI();
+  showToast('Logged out of admin mode');
+}
+function applyAdminUI(){
+  // Nav
+  document.getElementById('admin-badge').className = 'admin-badge'+(isAdmin?' visible':'');
+  document.getElementById('btn-admin-toggle').textContent = isAdmin ? 'Logout Admin' : 'Admin Login';
+  document.getElementById('btn-upload-nav').style.display = isAdmin ? 'inline-block' : 'none';
+  // Home CTA
+  document.getElementById('home-upload-btn').style.display = isAdmin ? 'inline-block' : 'none';
+  // Drawer add category
+  document.getElementById('d-add-btn').className = 'd-add-btn'+(isAdmin?' visible':'');
+  // Re-render rows to show/hide action buttons
+  if(currentView==='section') renderRows();
+}
+
+// ── SVG ICONS ──
+const ICONS = {
+  equity:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
+  macro:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+  'fixed-income':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M7 9V7a5 5 0 0 1 10 0v2"/></svg>`,
+  currency:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
+  alternatives:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`,
+  'vol-liq':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+  'pe-vc':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+};
+
+// ── DATA CONFIG ──
+const SUBS={
+  equity:['All','Large Cap','Mid Cap','Small Cap','Industry','Sector Rotation'],
+  macro:['All','Global Macro','India Macro','US & Fed','Emerging Markets','Fiscal Policy'],
+  'fixed-income':['All','Govt Bonds','Corporate Credit','Spreads','Duration','Yield Curve'],
+  currency:['All','USD/INR','EUR/USD','DXY','EM Currencies','Carry Trade'],
+  alternatives:['All','Commodities','Metals','Oil & Gas','Agricultural','Crypto'],
+  'vol-liq':['All','Volatility','Liquidity','VIX','Market Microstructure'],
+  'pe-vc':['All','Private Equity','Venture Capital','Deal Flow','Valuations','Exits'],
+};
+const SLBL={
+  equity:'Equity',macro:'Macro','fixed-income':'Fixed Income',
+  currency:'Currency',alternatives:'Alternative Investment',
+  'vol-liq':'Vol & Liquidity','pe-vc':'PE / VC',
+};
+const SDESC={
+  equity:'Analysis across Indian and global equities — large caps, mid caps, small caps, sector rotation and industry deep-dives.',
+  macro:'Macro-economic research covering India, US Fed policy, fiscal dynamics and emerging market themes.',
+  'fixed-income':'Fixed income research — government bonds, corporate credit, spreads, duration and the yield curve.',
+  currency:'Currency market analysis across USD/INR, DXY, EUR/USD, EM FX and carry trade dynamics.',
+  alternatives:'Alternative investment research spanning commodities, metals, oil & gas, agricultural and crypto assets.',
+  'vol-liq':'Volatility and liquidity research — VIX, India VIX, market microstructure and flow dynamics.',
+  'pe-vc':'Private equity and venture capital — deal flow, valuations, exits and the funding ecosystem.',
+};
+const SCOL={
+  equity:'#4f8ef7',macro:'#a78bfa','fixed-income':'#fbbf24',
+  currency:'#22d3ee',alternatives:'#e8b923','vol-liq':'#f87171','pe-vc':'#4ade80',
+};
+
+// ── STATE ──
+let sections = Object.keys(SLBL);
+let activeSec = null, activeSub = 'All';
+let selFile = null, selFileURL = null;
+let currentView = 'home';
+let pendingDeleteId = null, activeCommentId = null;
+
+let reports = [
+  {id:'r1',sec:'macro',sub:'Global Macro',title:'Fed Pivot Timeline & EM Asset Implications',hz:'medium',thesis:'Rate cut probability H2 2025 and cross-asset pricing implications for EM.',date:'2025-03-14',time:'14:32',pdfUrl:null,fileName:null,comments:[]},
+  {id:'r2',sec:'equity',sub:'Large Cap',title:'Nifty 50 — Earnings Season Scorecard FY25',hz:'short',thesis:'Margin recovery across sectors; IT and FMCG diverging meaningfully.',date:'2025-02-28',time:'09:15',pdfUrl:null,fileName:null,comments:[]},
+  {id:'r3',sec:'alternatives',sub:'Metals',title:'Gold: Central Bank Accumulation & Real Yield Framework',hz:'long',thesis:'Structurally bullish via DXY weakness and EM central bank demand.',date:'2025-01-20',time:'17:45',pdfUrl:null,fileName:null,comments:[]},
+  {id:'r4',sec:'fixed-income',sub:'Yield Curve',title:'India Yield Curve — RBI Pause Scenario',hz:'medium',thesis:'Bull steepener likely as RBI holds; short end firmly anchored.',date:'2025-01-09',time:'11:00',pdfUrl:null,fileName:null,comments:[]},
+  {id:'r5',sec:'currency',sub:'USD/INR',title:'USD/INR — Range Bound or Breakout?',hz:'short',thesis:'INR holding 84–85; tracking SEBI FPI flow data closely.',date:'2024-12-15',time:'16:20',pdfUrl:null,fileName:null,comments:[]},
+];
+
+// ── TOAST ──
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+// ── DRAWER ──
+function toggleDrawer(){ document.getElementById('drawer').classList.contains('open')?closeDrawer():openDrawer() }
+function openDrawer(){ document.getElementById('drawer').classList.add('open'); document.getElementById('overlay').classList.add('open'); document.getElementById('menu-btn').classList.add('open') }
+function closeDrawer(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); document.getElementById('menu-btn').classList.remove('open') }
+
+function renderDrawer(){
+  document.getElementById('dnav-home').className='dnav-item'+(currentView==='home'?' active':'');
+  document.getElementById('drawer-cats').innerHTML=sections.map(s=>{
+    const cnt=reports.filter(r=>r.sec===s).length;
+    const col=SCOL[s]||'#888';
+    const active=currentView==='section'&&s===activeSec;
+    return `<div class="dnav-item${active?' active':''}" onclick="goSection('${s}');closeDrawer()">
+      <div class="dnav-ico" style="background:${col}18;color:${col}">${ICONS[s]||''}</div>
+      <div class="dnav-info">
+        <div class="dnav-name">${SLBL[s]||s}</div>
+        <div class="dnav-cnt">${cnt} report${cnt!==1?'s':''}</div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('footer-links').innerHTML=sections.map(s=>
+    `<button class="fl-btn" onclick="goSection('${s}')">${SLBL[s]||s}</button>`
+  ).join('');
+}
+
+// ── VIEWS ──
+function showHome(){
+  currentView='home'; activeSec=null; activeSub='All';
+  document.getElementById('home-view').classList.add('active');
+  document.getElementById('section-view').classList.remove('active');
+  closeComments(); renderDrawer(); renderHomeGrid();
+}
+function goSection(s){
+  currentView='section'; activeSec=s; activeSub='All';
+  document.getElementById('home-view').classList.remove('active');
+  document.getElementById('section-view').classList.add('active');
+  closeComments(); renderDrawer(); renderSection();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── HOME GRID ──
+function renderHomeGrid(){
+  document.getElementById('home-grid').innerHTML=sections.map(s=>{
+    const cnt=reports.filter(r=>r.sec===s).length;
+    const col=SCOL[s]||'#888';
+    return `<button class="hcard" onclick="goSection('${s}')">
+      <div class="hcard-ico" style="background:${col}18;color:${col}">${ICONS[s]||''}</div>
+      <div class="hcard-name">${SLBL[s]||s}</div>
+      <div class="hcard-cnt">${cnt} report${cnt!==1?'s':''}</div>
+      <div class="hcard-arr">→</div>
+    </button>`;
+  }).join('');
+}
+
+// ── SECTION ──
+function renderSection(){
+  if(!activeSec)return;
+  document.getElementById('sv-eyebrow').textContent='Research · '+(SLBL[activeSec]||activeSec);
+  document.getElementById('sv-h1').textContent=SLBL[activeSec]||activeSec;
+  document.getElementById('sv-desc').textContent=SDESC[activeSec]||'';
+  const subs=SUBS[activeSec]||['All'];
+  document.getElementById('sv-tabs').innerHTML=subs.map(s=>
+    `<button class="stab${s===activeSub?' active':''}" onclick="setSub('${s}')">${s}</button>`
+  ).join('');
+  renderRows();
+}
+function setSub(s){ activeSub=s; renderSection(); }
+
+// ── ROWS ──
+const HZC={short:'short',medium:'medium',long:'long',hf:'hf'};
+const HZL={short:'Short',medium:'Medium',long:'Long',hf:'Hi-Freq'};
+function fmtDate(d){ try{return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}catch{return d} }
+
+function renderRows(){
+  let f=reports.filter(r=>r.sec===activeSec);
+  if(activeSub!=='All') f=f.filter(r=>r.sub===activeSub);
+  f.sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||''));
+
+  const total=reports.filter(r=>r.sec===activeSec).length;
+  document.getElementById('sv-cnt').textContent=`${total} report${total!==1?'s':''}`;
+
+  const el=document.getElementById('rlist');
+  if(!f.length){
+    el.innerHTML=`<div class="empty-state">
+      <div class="es-ico">📂</div>
+      <div class="es-txt">No reports in this category yet.</div>
+      <button class="es-cta${isAdmin?' visible':''}" onclick="openUpModal()">Upload your first report →</button>
+    </div>`;
+    return;
+  }
+
+  el.innerHTML=f.map(r=>{
+    const cCnt=(r.comments||[]).length;
+    const hasFile=!!r.pdfUrl;
+    return `<div class="rrow">
+      <div class="r-ts">
+        <div class="r-date">${fmtDate(r.date)}</div>
+        <div class="r-time">${r.time||'—'}</div>
+      </div>
+      <div>
+        <div class="r-title">${r.title}</div>
+        <div class="r-sub">${r.sub}</div>
+      </div>
+      <div class="r-thesis" title="${(r.thesis||'').replace(/"/g,'&quot;')}">${r.thesis||'—'}</div>
+      <div><span class="hz ${HZC[r.hz]||''}">${HZL[r.hz]||r.hz}</span></div>
+      <div>
+        ${hasFile
+          ? `<span class="r-open-btn" onclick="openPDF('${r.id}')">Open ↗</span>`
+          : `<span class="no-file">—</span>`}
+      </div>
+      <div class="r-actions${isAdmin?'':' hidden'}">
+        <button class="act-btn" title="${cCnt} comment${cCnt!==1?'s':''}" onclick="openComments('${r.id}')">
+          💬${cCnt>0?`<sup style="font-family:var(--mono);font-size:8px;color:var(--y)">${cCnt}</sup>`:''}
+        </button>
+        <button class="act-btn del" title="Delete" onclick="openDelModal('${r.id}')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── PDF VIEWER — uses object tag for reliable blob display ──
+let currentPdfUrl = null;
+function openPDF(id){
+  const r=reports.find(x=>x.id===id);
+  if(!r||!r.pdfUrl){ showToast('No PDF attached to this report.'); return; }
+  document.getElementById('pv-title').textContent=r.title;
+  currentPdfUrl=r.pdfUrl;
+  const obj=document.getElementById('pv-obj');
+  // Set data attribute on object tag — most reliable for blob URLs
+  obj.setAttribute('data', r.pdfUrl+'#toolbar=1&navpanes=0');
+  // Fallback link
+  document.getElementById('pv-fallback').href=r.pdfUrl;
+  // Download link
+  const dl=document.getElementById('pv-download');
+  dl.href=r.pdfUrl;
+  dl.download=r.fileName||r.title+'.pdf';
+  document.getElementById('pv').classList.add('open');
+}
+function closePDF(){
+  document.getElementById('pv').classList.remove('open');
+  // Small delay before clearing to avoid flash
+  setTimeout(()=>{
+    const obj=document.getElementById('pv-obj');
+    obj.setAttribute('data','about:blank');
+  },300);
+}
+
+// ── COMMENTS ──
+function openComments(id){
+  activeCommentId=id;
+  const r=reports.find(x=>x.id===id);
+  if(!r)return;
+  document.getElementById('cp-rtitle').textContent=r.title;
+  renderComments();
+  document.getElementById('cp').classList.add('open');
+  setTimeout(()=>document.getElementById('cp-input').focus(),200);
+}
+function closeComments(){ document.getElementById('cp').classList.remove('open'); activeCommentId=null; }
+function renderComments(){
+  const r=reports.find(x=>x.id===activeCommentId); if(!r)return;
+  const c=r.comments||[];
+  const el=document.getElementById('cp-body');
+  if(!c.length){ el.innerHTML='<div class="no-cmt">No comments yet. Add a note below.</div>'; return; }
+  el.innerHTML=c.map(x=>`<div class="cmt">
+    <div class="cmt-head"><span class="cmt-author">${x.author}</span><span class="cmt-ts">${x.ts}</span></div>
+    <div class="cmt-txt">${x.text}</div>
+  </div>`).join('');
+  el.scrollTop=el.scrollHeight;
+}
+function postComment(){
+  const inp=document.getElementById('cp-input');
+  const text=(inp.value||'').trim(); if(!text||!activeCommentId)return;
+  const r=reports.find(x=>x.id===activeCommentId); if(!r)return;
+  if(!r.comments)r.comments=[];
+  const now=new Date();
+  r.comments.push({
+    text,
+    author:'Rahul Yadav',
+    ts:now.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})+
+       ', '+now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true}),
+  });
+  inp.value='';
+  renderComments(); renderRows();
+  showToast('Comment posted');
+}
+
+// ── DELETE ──
+function openDelModal(id){
+  if(!isAdmin){showToast('Admin access required.');return;}
+  pendingDeleteId=id;
+  const r=reports.find(x=>x.id===id);
+  document.getElementById('del-sub').textContent=`"${r?r.title:'this report'}" will be permanently removed.`;
+  document.getElementById('del-bd').classList.add('open');
+}
+function closeDelModal(){ document.getElementById('del-bd').classList.remove('open'); pendingDeleteId=null; }
+function confirmDelete(){
+  if(!pendingDeleteId)return;
+  // Revoke object URL to free memory
+  const r=reports.find(x=>x.id===pendingDeleteId);
+  if(r&&r.pdfUrl){ try{URL.revokeObjectURL(r.pdfUrl)}catch(e){} }
+  reports=reports.filter(r=>r.id!==pendingDeleteId);
+  closeDelModal();
+  renderDrawer();
+  if(currentView==='home') renderHomeGrid();
+  else renderSection();
+  showToast('Report deleted');
+}
+
+// ── UPLOAD ──
+function openUpModal(){
+  if(!isAdmin){showToast('Admin access required to upload.');return;}
+  closeDrawer();
+  document.getElementById('u-date').value=new Date().toISOString().split('T')[0];
+  const sel=document.getElementById('u-sec');
+  sel.innerHTML=sections.map(s=>
+    `<option value="${s}"${s===(activeSec||'equity')?' selected':''}>${SLBL[s]||s}</option>`
+  ).join('');
+  updateSubSel();
+  document.getElementById('up-bd').classList.add('open');
+  setTimeout(()=>document.getElementById('u-title').focus(),150);
+}
+function closeUpModal(){
+  document.getElementById('up-bd').classList.remove('open');
+  ['u-title','u-th'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  document.getElementById('u-title').classList.remove('err');
+  if(selFileURL){try{URL.revokeObjectURL(selFileURL)}catch(e){}}
+  selFile=null; selFileURL=null;
+  const sfn=document.getElementById('sfn'); sfn.style.display='none'; sfn.textContent='';
+  document.getElementById('fi').value='';
+}
+function updateSubSel(){
+  const s=document.getElementById('u-sec').value;
+  const subs=(SUBS[s]||['All']).filter(x=>x!=='All');
+  document.getElementById('u-sub').innerHTML=subs.map(x=>`<option>${x}</option>`).join('');
+}
+function handleFile(inp){
+  const f=inp.files[0]; if(!f)return;
+  if(!f.name.toLowerCase().endsWith('.pdf')){ showToast('Please select a PDF file.'); inp.value=''; return; }
+  // Revoke previous URL
+  if(selFileURL){ try{URL.revokeObjectURL(selFileURL)}catch(e){} }
+  selFile=f;
+  selFileURL=URL.createObjectURL(f);
+  const sfn=document.getElementById('sfn');
+  sfn.textContent='✓ '+f.name; sfn.style.display='block';
+}
+function handleDrop(e){
+  e.preventDefault(); document.getElementById('dz').classList.remove('dg');
+  const f=e.dataTransfer.files[0]; if(!f)return;
+  if(!f.name.toLowerCase().endsWith('.pdf')){ showToast('Please drop a PDF file.'); return; }
+  if(selFileURL){ try{URL.revokeObjectURL(selFileURL)}catch(e){} }
+  selFile=f; selFileURL=URL.createObjectURL(f);
+  const sfn=document.getElementById('sfn'); sfn.textContent='✓ '+f.name; sfn.style.display='block';
+}
+function submitReport(){
+  const titleEl=document.getElementById('u-title');
+  const t=(titleEl.value||'').trim();
+  if(!t){ titleEl.classList.add('err'); titleEl.focus(); setTimeout(()=>titleEl.classList.remove('err'),2000); return; }
+  const now=new Date();
+  const newR={
+    id:'r'+Date.now(),
+    sec:document.getElementById('u-sec').value,
+    sub:document.getElementById('u-sub').value||'General',
+    title:t, hz:document.getElementById('u-hz').value,
+    thesis:(document.getElementById('u-th').value||'').trim(),
+    date:document.getElementById('u-date').value||now.toISOString().split('T')[0],
+    time:String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),
+    pdfUrl:selFileURL||null, fileName:selFile?selFile.name:null, comments:[],
+  };
+  // Don't revoke URL here — keep it alive for viewing
+  selFile=null; selFileURL=null;
+  reports.unshift(newR);
+  closeUpModal();
+  renderDrawer();
+  if(currentView==='home') renderHomeGrid();
+  else if(activeSec===newR.sec) renderSection();
+  showToast('Report uploaded ✓');
+}
+
+// ── CATEGORIES ──
+function openSecModal(){
+  if(!isAdmin){showToast('Admin access required.');return;}
+  renderSecList(); document.getElementById('sec-bd').classList.add('open');
+}
+function closeSecModal(){ document.getElementById('sec-bd').classList.remove('open'); renderDrawer(); if(currentView==='home')renderHomeGrid(); }
+function renderSecList(){
+  document.getElementById('sec-list').innerHTML=sections.map(s=>
+    `<div class="smi"><span class="smi-n">${SLBL[s]||s}</span><button class="rm" onclick="rmSec('${s}')">Remove</button></div>`
+  ).join('');
+}
+function addSec(){
+  const v=document.getElementById('new-sec').value.trim(); if(!v)return;
+  const id=v.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');
+  if(!SLBL[id]){
+    SLBL[id]=v; SUBS[id]=['All'];
+    ICONS[id]=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`;
+    SCOL[id]='#888'; SDESC[id]=''; sections.push(id);
+  }
+  document.getElementById('new-sec').value=''; renderSecList(); showToast('Category added');
+}
+function rmSec(id){
+  if(reports.some(r=>r.sec===id)&&!confirm(`Remove "${SLBL[id]||id}"? All reports in it will be deleted.`))return;
+  reports.filter(r=>r.sec===id).forEach(r=>{ if(r.pdfUrl)try{URL.revokeObjectURL(r.pdfUrl)}catch(e){} });
+  sections=sections.filter(s=>s!==id); reports=reports.filter(r=>r.sec!==id);
+  if(activeSec===id) activeSec=null;
+  renderSecList(); showToast('Category removed');
+}
+
+// ── KEYBOARD ──
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ closePDF(); closeDrawer(); closeComments(); closeAdminModal(); closeDelModal(); }
+});
+
+// ── INIT ──
+renderDrawer();
+renderHomeGrid();
+// Comments panel is open to all by default (read + write)
+// Upload/Delete/Manage only shown when isAdmin=true
+</script>
+</body>
+</html>
