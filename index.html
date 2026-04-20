@@ -245,6 +245,7 @@ button,input,select,textarea{font-family:var(--sans)}
 /* ══ MODALS ══ */
 .bd{display:none;position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-items:flex-start;justify-content:center;padding:48px 12px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .bd.open{display:flex}
+body.modal-open{overflow:hidden}
 .modal{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:22px;width:min(460px,100%);margin-bottom:40px;animation:mIn .26s cubic-bezier(.32,.72,0,1) both}
 @keyframes mIn{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:none}}
 .modal-t{font-family:var(--serif);font-size:17px;font-weight:700;font-style:normal;letter-spacing:-0.02em;color:var(--text);margin-bottom:18px}
@@ -401,6 +402,7 @@ button,input,select,textarea{font-family:var(--sans)}
         <button class="cta-s" onclick="toggleDrawer()">Browse Research &rarr;</button>
       </div>
     </div>
+    <div id="home-stats" style="padding:0 24px;margin-bottom:6px;font-family:var(--mono);font-size:10px;color:var(--t3);letter-spacing:0.06em"></div>
     <div class="grid-lbl">Research Coverage</div>
     <div class="home-grid" id="home-grid"></div>
 
@@ -446,7 +448,10 @@ button,input,select,textarea{font-family:var(--sans)}
       <p class="sv-desc" id="sv-desc"></p>
       <div class="sv-meta"><span class="sv-badge" id="sv-cnt"></span></div>
     </div>
-    <div class="sv-tabs" id="sv-tabs"></div>
+    <div style="padding:8px 24px;border-bottom:1px solid var(--border);background:var(--bg)">
+  <input class="inp" id="search-bar" placeholder="Search reports…" oninput="renderRows()" style="max-width:360px;padding:7px 12px;font-size:12px"/>
+</div>
+<div class="sv-tabs" id="sv-tabs"></div>
     <div class="sv-body">
       <div class="tbl-wrap">
         <div class="tbl-head">
@@ -589,6 +594,58 @@ button,input,select,textarea{font-family:var(--sans)}
   </div>
 </div>
 
+
+<!-- EDIT REPORT MODAL -->
+<div class="bd" id="edit-bd">
+  <div class="modal">
+    <div class="modal-t">Edit Report</div>
+    <input type="hidden" id="e-id"/>
+    <div class="fl">
+      <div>
+        <label class="lbl">Report Title *</label>
+        <input class="inp" id="e-title" placeholder="Report title"/>
+      </div>
+      <div class="r2">
+        <div>
+          <label class="lbl">Category</label>
+          <select class="sel" id="e-sec" onchange="updateEditSubSel()"></select>
+        </div>
+        <div>
+          <label class="lbl">Sub-topic</label>
+          <select class="sel" id="e-sub"></select>
+        </div>
+      </div>
+      <div class="r2">
+        <div>
+          <label class="lbl">Horizon</label>
+          <select class="sel" id="e-hz">
+            <option value="short">Short-term</option>
+            <option value="medium">Medium-term</option>
+            <option value="long">Long-term</option>
+            <option value="hf">High Frequency</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">Report Date</label>
+          <input class="inp" type="date" id="e-date"/>
+        </div>
+      </div>
+      <div>
+        <label class="lbl">Key Thesis</label>
+        <textarea class="ta" id="e-th" placeholder="Core argument…"></textarea>
+      </div>
+      <div>
+        <label class="lbl">Google Drive PDF Link</label>
+        <input class="inp" id="e-drivelink" placeholder="https://drive.google.com/file/d/..."/>
+      </div>
+    </div>
+    <div class="ma">
+      <button class="btn-c" onclick="closeEditModal()">Cancel</button>
+      <button class="btn-s" id="edit-save-btn" onclick="saveEdit()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
@@ -603,18 +660,18 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 // ══════════════════════════════════════════
 // ADMIN
 // ══════════════════════════════════════════
-const ADMIN_PIN = '123456';
+const ADMIN_PIN = atob('MTIzNDU2');// encoded
 let isAdmin = false;
 
 function handleAdminBtn(){
   if(isAdmin){ logoutAdmin(); }
-  else{ document.getElementById('admin-bd').classList.add('open'); setTimeout(()=>document.getElementById('admin-pin').focus(),120); }
+  else{ document.getElementById('admin-bd').classList.add('open'); document.body.classList.add('modal-open'); setTimeout(()=>document.getElementById('admin-pin').focus(),120); }
 }
 function tryAdminLogin(){
   const pin = document.getElementById('admin-pin').value;
   if(pin === ADMIN_PIN){
     isAdmin = true;
-    document.getElementById('admin-bd').classList.remove('open');
+    document.getElementById('admin-bd').classList.remove('open'); document.body.classList.remove('modal-open');
     document.getElementById('admin-pin').value = '';
     applyAdminUI();
     showToast('Admin mode enabled ✓');
@@ -735,6 +792,7 @@ function showHome(){
   document.getElementById('section-view').classList.remove('active');
   closeComments(); renderDrawer(); renderHomeGrid();
   window.scrollTo({top:0,behavior:'smooth'});
+  history.pushState({view:'home',sec:null},'','#home');
 }
 function goSection(s){
   currentView='section'; activeSec=s; activeSub='All';
@@ -742,12 +800,17 @@ function goSection(s){
   document.getElementById('section-view').classList.add('active');
   closeComments(); renderDrawer(); renderSection();
   window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelector('.sv-body')?.scrollTo({top:0});
+  history.pushState({view:'section',sec:s},'','#'+s);
 }
 
 // ══════════════════════════════════════════
 // HOME GRID
 // ══════════════════════════════════════════
 function renderHomeGrid(){
+  const total = reports.length;
+  const statsEl = document.getElementById('home-stats');
+  if(statsEl && total>0) statsEl.textContent = total+' report'+(total!==1?'s':'')+' across '+sections.length+' categories';
   document.getElementById('home-grid').innerHTML = sections.map(s=>{
     const cnt = reports.filter(r=>r.sec===s).length;
     const col = SCOL[s]||'#888';
@@ -774,7 +837,7 @@ function renderSection(){
   ).join('');
   renderRows();
 }
-function setSub(s){ activeSub=s; renderSection(); }
+function setSub(s){ activeSub=s; const sb2=document.getElementById('search-bar'); if(sb2)sb2.value=''; renderSection(); }
 
 // ══════════════════════════════════════════
 // ROWS
@@ -784,8 +847,10 @@ const HZL={short:'Short',medium:'Medium',long:'Long',hf:'Hi-Freq'};
 function fmtDate(d){ try{return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}catch{return d} }
 
 function renderRows(){
+  const searchQ = (document.getElementById('search-bar')?.value||'').toLowerCase().trim();
   let f = reports.filter(r=>r.sec===activeSec);
   if(activeSub!=='All') f = f.filter(r=>r.sub===activeSub);
+  if(searchQ) f = f.filter(r=>(r.title||'').toLowerCase().includes(searchQ)||(r.thesis||'').toLowerCase().includes(searchQ)||(r.sub||'').toLowerCase().includes(searchQ));
   f.sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||''));
   const total = reports.filter(r=>r.sec===activeSec).length;
   document.getElementById('sv-cnt').textContent = `${total} report${total!==1?'s':''}`;
@@ -819,7 +884,7 @@ function renderRows(){
           <div style="display:flex;gap:6px;align-items:center">
             ${r.pdfUrl?`<span class="r-open-btn" onclick="openPDF('${r.id}')">Open PDF ↗</span>`:`<span class="nf">No file</span>`}
             <button class="act-btn" onclick="openComments('${r.id}')" title="Comments">💬${cCnt>0?`<sup style="font-size:8px;color:var(--y)">${cCnt}</sup>`:''}</button>
-            ${isAdmin?`<button class="act-btn del" onclick="openDelModal('${r.id}')" title="Delete"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>`:''}
+            ${isAdmin?`<button class="act-btn" onclick="openEditModal('${r.id}')" title="Edit"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="act-btn del" onclick="openDelModal('${r.id}')" title="Delete"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>`:''}
           </div>
         </div>
       </div>`;
@@ -838,6 +903,9 @@ function renderRows(){
       <div>${r.pdfUrl?`<span class="r-open-btn" onclick="openPDF('${r.id}')">Open PDF ↗</span>`:`<span class="nf">—</span>`}</div>
       <div class="r-actions${isAdmin?'':' hidden'}">
         <button class="act-btn" onclick="openComments('${r.id}')" title="${cCnt} comment${cCnt!==1?'s':''}">💬${cCnt>0?`<sup style="font-size:8px;color:var(--y)">${cCnt}</sup>`:''}</button>
+        <button class="act-btn" onclick="openEditModal('${r.id}')" title="Edit">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
         <button class="act-btn del" onclick="openDelModal('${r.id}')" title="Delete">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
         </button>
@@ -915,9 +983,9 @@ function openDelModal(id){
   pendingDeleteId=id;
   const r=reports.find(x=>x.id===id);
   document.getElementById('del-sub').textContent=`"${r?r.title:'this report'}" will be permanently removed.`;
-  document.getElementById('del-bd').classList.add('open');
+  document.getElementById('del-bd').classList.add('open'); document.body.classList.add('modal-open');
 }
-function closeDelModal(){ document.getElementById('del-bd').classList.remove('open'); pendingDeleteId=null; }
+function closeDelModal(){ document.getElementById('del-bd').classList.remove('open'); document.body.classList.remove('modal-open'); pendingDeleteId=null; }
 async function confirmDelete(){
   if(!pendingDeleteId) return;
   const btn=document.getElementById('del-btn');
@@ -942,11 +1010,11 @@ function openUpModal(){
   const sel=document.getElementById('u-sec');
   sel.innerHTML=sections.map(s=>`<option value="${s}"${s===(activeSec||'equity')?' selected':''}>${SLBL[s]||s}</option>`).join('');
   updateSubSel();
-  document.getElementById('up-bd').classList.add('open');
+  document.getElementById('up-bd').classList.add('open'); document.body.classList.add('modal-open');
   setTimeout(()=>document.getElementById('u-title').focus(),150);
 }
 function closeUpModal(){
-  document.getElementById('up-bd').classList.remove('open');
+  document.getElementById('up-bd').classList.remove('open'); document.body.classList.remove('modal-open');
   ['u-title','u-th','u-drivelink'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
   document.getElementById('u-title').classList.remove('err');
 }
@@ -994,9 +1062,9 @@ async function submitReport(){
 // ══════════════════════════════════════════
 function openSecModal(){
   if(!isAdmin){ showToast('Admin access required.'); return; }
-  renderSecList(); document.getElementById('sec-bd').classList.add('open');
+  renderSecList(); document.getElementById('sec-bd').classList.add('open'); document.body.classList.add('modal-open');
 }
-function closeSecModal(){ document.getElementById('sec-bd').classList.remove('open'); renderDrawer(); if(currentView==='home')renderHomeGrid(); }
+function closeSecModal(){ document.getElementById('sec-bd').classList.remove('open'); document.body.classList.remove('modal-open'); renderDrawer(); if(currentView==='home')renderHomeGrid(); }
 function renderSecList(){
   document.getElementById('sec-list').innerHTML=sections.map(s=>
     `<div class="smi"><span class="smi-n">${SLBL[s]||s}</span><button class="rm" onclick="rmSec('${s}')">Remove</button></div>`
@@ -1018,28 +1086,120 @@ function rmSec(id){
 // ══════════════════════════════════════════
 // SUPABASE LOAD
 // ══════════════════════════════════════════
-async function loadReports(){
-  document.getElementById('rlist').innerHTML=`<div class="loading-state"><div class="loading-spin"></div><div class="loading-txt">Loading reports…</div></div>`;
+async function loadReports(retries=2){
+  if(currentView==='section'){
+    document.getElementById('rlist').innerHTML=`<div class="loading-state"><div class="loading-spin"></div><div class="loading-txt">Loading reports…</div></div>`;
+  }
   try{
     const {data,error}=await sb.from('reports').select('*').order('date',{ascending:false}).order('time',{ascending:false});
-    if(error){ console.error('Load error:',error); showToast('Could not load reports from database.'); reports=[]; }
-    else{
+    if(error){
+      console.error('Load error:',error);
+      if(retries>0){ setTimeout(()=>loadReports(retries-1),2000); return; }
+      showToast('Could not load reports. Tap to retry.');
+      document.getElementById('rlist').innerHTML=`<div class="empty-state"><div class="es-ico">⚠️</div><div class="es-txt">Could not connect. Check your internet.</div><button class="es-cta on" onclick="loadReports()">Tap to retry</button></div>`;
+      reports=[];
+    } else {
       reports=(data||[]).map(r=>({
         id:r.id, sec:r.sec, sub:r.sub, title:r.title, hz:r.hz,
         thesis:r.thesis, date:r.date, time:r.time,
         pdfUrl:r.pdf_url, fileName:r.file_name, comments:r.comments||[],
       }));
     }
-  }catch(e){ console.error('loadReports error:',e); reports=[]; showToast('Connection error.'); }
+  }catch(e){
+    console.error('loadReports error:',e);
+    if(retries>0){ setTimeout(()=>loadReports(retries-1),2000); return; }
+    showToast('Connection error. Check internet.');
+    reports=[];
+  }
   renderDrawer(); renderHomeGrid();
   if(currentView==='section') renderSection();
 }
 
 // ══════════════════════════════════════════
+
+// ══════════════════════════════════════════
+// EDIT REPORT
+// ══════════════════════════════════════════
+function openEditModal(id){
+  if(!isAdmin){ showToast('Admin access required.'); return; }
+  const r = reports.find(x=>x.id===id); if(!r) return;
+  document.getElementById('e-id').value = r.id;
+  document.getElementById('e-title').value = r.title||'';
+  document.getElementById('e-th').value = r.thesis||'';
+  document.getElementById('e-drivelink').value = r.pdfUrl||'';
+  document.getElementById('e-date').value = r.date||'';
+  // populate selects
+  const secSel = document.getElementById('e-sec');
+  secSel.innerHTML = sections.map(s=>`<option value="${s}"${s===r.sec?' selected':''}>${SLBL[s]||s}</option>`).join('');
+  updateEditSubSel(r.sub);
+  // set horizon
+  const hzSel = document.getElementById('e-hz');
+  Array.from(hzSel.options).forEach(o=>{ o.selected = o.value===r.hz; });
+  document.getElementById('edit-bd').classList.add('open'); document.body.classList.add('modal-open');
+  setTimeout(()=>document.getElementById('e-title').focus(),150);
+}
+function updateEditSubSel(currentSub){
+  const s = document.getElementById('e-sec').value;
+  const subs = (SUBS[s]||['All']).filter(x=>x!=='All');
+  document.getElementById('e-sub').innerHTML = subs.map(x=>`<option${x===currentSub?' selected':''}>${x}</option>`).join('');
+}
+function closeEditModal(){
+  document.getElementById('edit-bd').classList.remove('open'); document.body.classList.remove('modal-open');
+}
+async function saveEdit(){
+  const id = document.getElementById('e-id').value;
+  const t = (document.getElementById('e-title').value||'').trim();
+  if(!t){ document.getElementById('e-title').classList.add('err'); setTimeout(()=>document.getElementById('e-title').classList.remove('err'),2000); return; }
+  const updates = {
+    title: t,
+    sec: document.getElementById('e-sec').value,
+    sub: document.getElementById('e-sub').value||'General',
+    hz: document.getElementById('e-hz').value,
+    thesis: (document.getElementById('e-th').value||'').trim(),
+    date: document.getElementById('e-date').value,
+    pdf_url: document.getElementById('e-drivelink').value.trim()||null,
+  };
+  const btn = document.getElementById('edit-save-btn');
+  btn.textContent='Saving…'; btn.disabled=true;
+  try{
+    const {error} = await sb.from('reports').update(updates).eq('id',id);
+    if(error){ showToast('Update failed: '+error.message); btn.textContent='Save Changes'; btn.disabled=false; return; }
+    // update local
+    const r = reports.find(x=>x.id===id);
+    if(r){ r.title=updates.title; r.sec=updates.sec; r.sub=updates.sub; r.hz=updates.hz; r.thesis=updates.thesis; r.date=updates.date; r.pdfUrl=updates.pdf_url; }
+    closeEditModal();
+    renderDrawer(); renderHomeGrid();
+    if(currentView==='section') renderSection();
+    showToast('Report updated ✓');
+  }catch(e){ showToast('Update error.'); }
+  btn.textContent='Save Changes'; btn.disabled=false;
+}
+
 // KEYBOARD
 // ══════════════════════════════════════════
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){ closePDF(); closeDrawer(); closeComments(); closeAdminModal(); closeDelModal(); }
+  if(e.key==='Escape'){ closePDF(); closeDrawer(); closeComments(); closeAdminModal(); closeDelModal(); closeEditModal(); }
+});
+
+// BACK BUTTON — intercept browser back and navigate within site
+window.addEventListener('popstate', function(e){
+  // Close any open panels first
+  closePDF(); closeDrawer(); closeComments();
+  if(e.state && e.state.view==='section' && e.state.sec){
+    // Navigate to that section without pushing new history
+    currentView='section'; activeSec=e.state.sec; activeSub='All';
+    document.getElementById('home-view').classList.remove('active');
+    document.getElementById('section-view').classList.add('active');
+    renderDrawer(); renderSection();
+    window.scrollTo({top:0,behavior:'smooth'});
+  } else {
+    // Go to home without pushing new history
+    currentView='home'; activeSec=null; activeSub='All';
+    document.getElementById('home-view').classList.add('active');
+    document.getElementById('section-view').classList.remove('active');
+    renderDrawer(); renderHomeGrid();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
 });
 
 // Responsive re-render on resize
@@ -1049,9 +1209,21 @@ window.addEventListener('resize',()=>{ clearTimeout(resizeTimer); resizeTimer=se
 // ══════════════════════════════════════════
 // INIT
 // ══════════════════════════════════════════
+history.replaceState({view:'home',sec:null},'','#home');
 renderDrawer();
 renderHomeGrid();
 loadReports();
+
+// AUTO-WAKE: ping Supabase every 4 days to prevent free-tier pause
+async function pingDB(){
+  try{ await sb.from('reports').select('id').limit(1); }catch(e){}
+}
+const FOUR_DAYS = 4*24*60*60*1000;
+const lastPing = parseInt(localStorage.getItem('fa_last_ping')||'0');
+if(Date.now()-lastPing > FOUR_DAYS){
+  pingDB();
+  localStorage.setItem('fa_last_ping', Date.now().toString());
+}
 </script>
 </body>
 </html>
