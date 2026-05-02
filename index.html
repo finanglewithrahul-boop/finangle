@@ -6,19 +6,20 @@
 <title>Fin.Angle — Comprehensive Financial Outlook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --bg:#000;--bg1:#070707;--bg2:#0d0d0d;--bg3:#141414;--bg4:#1c1c1c;
   --y:#e8b923;--ys:rgba(232,185,35,0.10);--yb:rgba(232,185,35,0.22);--yh:rgba(232,185,35,0.18);
-  --text:#eeeeec;--t2:#888;--t3:#3a3a3a;
+  --text:#eeeeec;--t2:#888;--t3:#606060;
   --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.10);
   --green:#27ae60;--red:#c0392b;--red-bg:rgba(192,57,43,0.10);--red-b:rgba(192,57,43,0.28);
   --serif:'Sora','Inter',system-ui,sans-serif;
   --sans:'Inter',system-ui,sans-serif;
   --mono:'JetBrains Mono',monospace;
+  --data:'IBM Plex Mono','JetBrains Mono',monospace;
   --nav-h:56px;--drawer-w:300px;
 }
 html,body{height:100%;-webkit-font-smoothing:antialiased}
@@ -36,7 +37,7 @@ button,input,select,textarea{font-family:var(--sans)}
 .outlook-table tbody tr:last-child{border-bottom:none}
 .outlook-table tbody tr:hover{background:var(--bg3)}
 .outlook-table tbody tr.due-row{background:rgba(232,185,35,0.04)}
-.outlook-table tbody tr.closed-row{opacity:0.5}
+.closed-row,.outlook-table tbody tr.closed-row{opacity:0.88!important}
 .outlook-table td{padding:12px 12px;vertical-align:middle;border-right:1px solid var(--border);font-size:12px}
 .outlook-table td:last-child{border-right:none}
 .ot-asset-name{font-size:13px;font-weight:600;color:var(--text);line-height:1.2;letter-spacing:-0.01em}
@@ -46,11 +47,11 @@ button,input,select,textarea{font-family:var(--sans)}
 .ot-bull{background:rgba(39,174,96,0.12);color:#27ae60;border:1px solid rgba(39,174,96,0.3)}
 .ot-bear{background:rgba(192,57,43,0.12);color:var(--red);border:1px solid var(--red-b)}
 .ot-neut{background:var(--bg3);color:var(--t2);border:1px solid var(--border2)}
-.ot-num{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--text)}
+.ot-num{font-family:var(--data);font-size:12px;font-weight:600;color:var(--text);letter-spacing:0.02em}
 .ot-sub{font-family:var(--mono);font-size:9px;color:var(--t3);margin-top:2px}
-.ot-target-bull{font-family:var(--mono);font-size:12px;font-weight:500;color:#27ae60}
-.ot-target-bear{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--red)}
-.ot-target-neut{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--t2)}
+.ot-target-bull{font-family:var(--data);font-size:12px;font-weight:600;color:#27ae60;letter-spacing:0.02em}
+.ot-target-bear{font-family:var(--data);font-size:12px;font-weight:600;color:var(--red);letter-spacing:0.02em}
+.ot-target-neut{font-family:var(--data);font-size:12px;font-weight:500;color:var(--t2);letter-spacing:0.02em}
 .ot-bar-wrap{height:5px;background:var(--bg4);border-radius:99px;overflow:hidden;margin-bottom:5px;min-width:80px}
 .ot-bar-fill{height:100%;border-radius:99px;transition:width .4s}
 .ot-bar-bull-fill{background:#27ae60}
@@ -59,9 +60,9 @@ button,input,select,textarea{font-family:var(--sans)}
 .ot-bar-labels{display:flex;justify-content:space-between}
 .ot-bar-lbl{font-family:var(--mono);font-size:9px;color:var(--t3)}
 .ot-bar-pct{font-family:var(--mono);font-size:9px;color:var(--t2);font-weight:500}
-.ot-timer-active{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--text)}
-.ot-timer-due{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--y)}
-.ot-timer-closed{font-family:var(--mono);font-size:11px;color:var(--t2)}
+.ot-timer-active{font-family:var(--data);font-size:11px;font-weight:600;color:var(--text)}
+.ot-timer-due{font-family:var(--data);font-size:11px;font-weight:600;color:var(--y)}
+.ot-timer-closed{font-family:var(--data);font-size:11px;color:var(--t2)}
 .ot-timer-sub{font-family:var(--mono);font-size:9px;color:var(--t3);margin-top:2px}
 .ot-thesis{font-size:11px;color:var(--t2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:100px;max-width:180px}
 .ot-dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:middle}
@@ -77,6 +78,68 @@ button,input,select,textarea{font-family:var(--sans)}
 .ot-outcome-wrong{font-family:var(--mono);font-size:9px;color:var(--red);margin-top:3px}
 .ot-outcome-note{font-family:var(--mono);font-size:9px;color:var(--t2);margin-top:3px}
 
+
+
+/* ══ NEWSLETTER ══ */
+.nl-wrap{padding:40px 24px;border-top:1px solid var(--border);background:var(--bg1)}
+.nl-inner{max-width:560px}
+.nl-tag{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--y);margin-bottom:10px}
+.nl-h{font-family:var(--serif);font-size:clamp(20px,3vw,28px);font-weight:800;color:var(--text);letter-spacing:-0.03em;margin-bottom:8px;line-height:1.1}
+.nl-sub{font-size:13px;color:var(--t2);margin-bottom:20px;line-height:1.6}
+.nl-cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.nl-cat{font-family:var(--mono);font-size:10px;color:var(--t2);background:var(--bg3);border:1px solid var(--border2);border-radius:5px;padding:5px 11px;cursor:pointer;transition:all .13s;-webkit-tap-highlight-color:transparent}
+.nl-cat.sel{color:#000;background:var(--y);border-color:var(--y)}
+.nl-row{display:flex;gap:8px;flex-wrap:wrap}
+.nl-inp{font-size:13px;color:var(--text);background:var(--bg2);border:1px solid var(--border2);border-radius:9px;padding:10px 14px;outline:none;flex:1;min-width:200px;transition:border-color .15s}
+.nl-inp:focus{border-color:var(--y)}
+.nl-inp::placeholder{color:var(--t3)}
+.nl-btn{font-size:13px;font-weight:600;background:var(--y);color:#000;border:none;border-radius:9px;padding:10px 20px;cursor:pointer;transition:opacity .15s;white-space:nowrap}
+.nl-btn:hover{opacity:.85}
+.nl-note{font-family:var(--mono);font-size:10px;color:var(--t3);margin-top:8px}
+
+/* ══ TAGS ══ */
+.tag-opt{font-family:var(--mono);font-size:10px;color:var(--t2);background:var(--bg3);border:1px solid var(--border2);border-radius:5px;padding:4px 10px;cursor:pointer;transition:all .13s;-webkit-tap-highlight-color:transparent}
+.tag-opt.selected{color:#000;background:var(--y);border-color:var(--y)}
+
+
+/* ══ TRACKER DATA FONT ══ */
+.ot-level{font-family:var(--mono);font-size:11px;color:var(--text);letter-spacing:0.02em}
+.ot-level-sub{font-family:var(--mono);font-size:10px;color:var(--t2);margin-top:2px}
+.ot-thesis{font-size:12px;color:var(--text);line-height:1.55;opacity:1!important}
+.ot-timer{font-family:var(--mono);font-size:11px}
+
+/* ══ TRACKER FILTERS ══ */
+.track-filters{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 16px}
+.tf-btn{font-family:var(--mono);font-size:9px;letter-spacing:0.07em;text-transform:uppercase;color:var(--t2);background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:5px 12px;cursor:pointer;transition:all .13s;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.tf-btn:hover{color:var(--text);border-color:var(--border2)}
+.tf-btn.active{color:#000;background:var(--y);border-color:var(--y)}
+.tf-sep{width:1px;height:20px;background:var(--border);align-self:center}
+
+.report-tag{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:4px;border:1px solid var(--border2);color:var(--t2);background:var(--bg3);white-space:nowrap}
+.report-tag.pinned{color:var(--y);border-color:var(--yb);background:var(--ys)}
+.report-tag.must-read{color:#27ae60;border-color:rgba(39,174,96,0.3);background:rgba(39,174,96,0.08)}
+.report-tag.high-conv{color:#e67e22;border-color:rgba(230,126,34,0.3);background:rgba(230,126,34,0.08)}
+.report-tag.educational{color:#3b82f6;border-color:rgba(59,130,246,0.3);background:rgba(59,130,246,0.08)}
+.report-tag.trade-idea{color:#a78bfa;border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.08)}
+/* pinned badge on home card */
+.pinned-badge{position:absolute;top:10px;right:10px;font-size:11px}
+/* ══ GLOBAL SEARCH ══ */
+.global-search-wrap{position:relative;display:block}
+.global-search-inp{font-family:var(--sans);font-size:12px;color:var(--text);background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:6px 10px;width:130px;outline:none;transition:all .2s}
+.global-search-inp:focus{width:200px;border-color:var(--yb);background:var(--bg3)}
+@media(max-width:600px){.global-search-inp{width:100px}.global-search-inp:focus{width:140px}}
+.global-search-inp::placeholder{color:var(--t3)}
+.global-search-results{position:absolute;top:calc(100% + 6px);right:0;width:320px;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:999;display:none;max-height:320px;overflow-y:auto}
+.global-search-results.show{display:block}
+.gs-result{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;transition:background .12s;border-bottom:1px solid var(--border);text-decoration:none}
+.gs-result:last-child{border-bottom:none}
+.gs-result:hover{background:var(--bg3)}
+.gs-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.gs-info{flex:1;min-width:0}
+.gs-title{font-size:12px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-meta{font-family:var(--mono);font-size:9px;color:var(--t3);margin-top:2px}
+.gs-arrow{font-size:11px;color:var(--t3)}
+.gs-empty{padding:16px 14px;font-family:var(--mono);font-size:10px;color:var(--t3);text-align:center}
 
 /* ══ LOGO MARK ══ */
 .lmark{background:var(--y);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -218,6 +281,7 @@ button,input,select,textarea{font-family:var(--sans)}
 
 .grid-lbl{padding:0 24px;margin-bottom:10px;font-family:var(--serif);font-size:13px;font-style:italic;color:var(--t3);opacity:0;animation:fadeUp .4s .26s ease both}
 .home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1px;background:var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border);opacity:0;animation:fadeUp .4s .3s ease both}
+@media(max-width:700px){.home-grid{grid-template-columns:repeat(2,1fr)!important}}
 .hcard{background:var(--bg);padding:22px 18px 18px;cursor:pointer;border:none;text-align:left;transition:background .14s;display:flex;flex-direction:column;gap:8px;-webkit-tap-highlight-color:transparent}
 .hcard:hover,.hcard:active{background:var(--bg2)}
 .hcard-ico{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -438,9 +502,17 @@ body.modal-open{overflow:hidden}
     <span class="logo-word">Fin<b>.</b>Angle</span>
   </a>
   <div class="nav-right">
+    <div class="global-search-wrap" id="global-search-wrap" style="position:relative">
+      <div style="position:relative;display:flex;align-items:center">
+        <svg style="position:absolute;left:9px;top:50%;transform:translateY(-50%);pointer-events:none;flex-shrink:0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--t3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="global-search-inp" id="global-search" placeholder="Search…" oninput="globalSearch(this.value)" onfocus="openGlobalSearch()" autocomplete="off" style="padding-left:28px"/>
+      </div>
+      <div class="global-search-results" id="global-search-results"></div>
+    </div>
     <button class="btn-nav-link" onclick="showAbout()">About</button>
     <button class="btn-nav-link" onclick="showTrack()">Outlook</button>
     <span class="admin-badge" id="admin-badge">Admin</span>
+    <button class="btn-admin" id="btn-analytics" onclick="openAnalytics()" style="display:none">Analytics</button>
     <button class="btn-admin" id="btn-admin" onclick="handleAdminBtn()">Admin Login</button>
     <button class="btn-up-nav" id="btn-up-nav" onclick="openUpModal()">+ Report</button>
   </div>
@@ -510,6 +582,15 @@ body.modal-open{overflow:hidden}
     </div>
     <div id="home-stats" style="padding:0 24px;margin-bottom:6px;font-family:var(--mono);font-size:10px;color:var(--t3);letter-spacing:0.06em"></div>
 
+
+    <!-- PINNED REPORTS -->
+    <div id="pinned-section" style="padding:24px 24px 0;display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div style="font-family:var(--serif);font-size:16px;font-weight:700;color:var(--text);letter-spacing:-0.02em">📌 Pinned Research</div>
+      </div>
+      <div id="pinned-reports" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px"></div>
+    </div>
+
     <!-- LATEST REPORTS -->
     <div style="padding:32px 24px 0">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
@@ -519,8 +600,26 @@ body.modal-open{overflow:hidden}
       <div id="latest-reports" style="display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden"></div>
     </div>
 
-    <div class="grid-lbl" style="margin-top:32px">Research Coverage</div>
-    <div class="home-grid" id="home-grid"></div>
+    <div class="home-grid" id="home-grid" style="display:none"></div>
+
+
+    <!-- CATEGORY GRID 2x5 -->
+    <div style="padding:32px 24px 0">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div style="font-family:var(--serif);font-size:18px;font-weight:700;color:var(--text);letter-spacing:-0.02em">Research Coverage</div>
+      </div>
+      <div id="home-cat-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:0"></div>
+    </div>
+
+    <!-- NEWSLETTER STRIP -->
+    <div style="padding:40px 24px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2)">
+      <div style="max-width:560px">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--y);margin-bottom:8px">Research Updates</div>
+        <h3 style="font-family:var(--serif);font-size:20px;font-weight:700;color:var(--text);letter-spacing:-0.02em;margin-bottom:8px">Get notified when research is published.</h3>
+        <p style="font-size:13px;color:var(--t2);margin-bottom:18px;line-height:1.65">Subscribe to specific categories and receive updates only for research you care about.</p>
+        <button onclick="openNewsletterModal()" style="font-size:13px;font-weight:600;background:var(--y);color:#000;border:none;border-radius:8px;padding:10px 22px;cursor:pointer;transition:opacity .15s">Subscribe to Research →</button>
+      </div>
+    </div>
 
     <!-- FOOTER -->
     <div class="footer">
@@ -653,7 +752,16 @@ body.modal-open{overflow:hidden}
       <div id="track-stats" style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:24px"></div>
 
       <!-- Filter tabs -->
-      <div id="track-filter-bar" style="display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px"></div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:20px">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);margin-bottom:8px">Filter by Status</div>
+        <div style="display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;flex-wrap:wrap" id="track-filter-status"></div>
+        <div style="height:1px;background:var(--border);margin:10px 0"></div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);margin-bottom:8px">Filter by Asset Class</div>
+        <div style="display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;flex-wrap:wrap" id="track-filter-asset"></div>
+        <div style="height:1px;background:var(--border);margin:10px 0"></div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);margin-bottom:8px">Filter by Horizon</div>
+        <div style="display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;flex-wrap:wrap" id="track-filter-hz"></div>
+      </div>
 
       <!-- Outlook table -->
       <div class="outlook-wrap">
@@ -750,6 +858,16 @@ body.modal-open{overflow:hidden}
       <div>
         <label class="lbl">Key Thesis</label>
         <textarea class="ta" id="u-th" placeholder="Core argument in one or two sentences…"></textarea>
+      </div>
+      <div>
+        <label class="lbl">Tags (optional)</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="tag-picker">
+          <button type="button" class="tag-opt" data-tag="Must Read" onclick="toggleTag(this)">Must Read</button>
+          <button type="button" class="tag-opt" data-tag="High Conviction" onclick="toggleTag(this)">High Conviction</button>
+          <button type="button" class="tag-opt" data-tag="Educational" onclick="toggleTag(this)">Educational</button>
+          <button type="button" class="tag-opt" data-tag="Trade Idea" onclick="toggleTag(this)">Trade Idea</button>
+          <button type="button" class="tag-opt" data-tag="Pinned" onclick="toggleTag(this)">📌 Pinned</button>
+        </div>
       </div>
       <div>
         <label class="lbl">Google Drive PDF Link</label>
@@ -957,6 +1075,53 @@ body.modal-open{overflow:hidden}
   </div>
 </div>
 
+
+<!-- NEWSLETTER MODAL -->
+<div class="bd" id="nl-bd">
+  <div class="modal">
+    <div class="modal-t">Stay Updated</div>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:16px;line-height:1.6">Get notified when new research is published. Select the categories you care about.</p>
+    <div class="fl">
+      <div>
+        <label class="lbl">Your Name</label>
+        <input class="inp" id="nl-name" placeholder="e.g. Priya Sharma"/>
+      </div>
+      <div>
+        <label class="lbl">Email Address *</label>
+        <input class="inp" id="nl-email" type="email" placeholder="yourname@email.com"/>
+      </div>
+      <div>
+        <label class="lbl">Categories (select all that apply)</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);cursor:pointer"><input type="checkbox" class="nl-cat" value="equity" style="accent-color:var(--y)"/> Equity</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);cursor:pointer"><input type="checkbox" class="nl-cat" value="macro" style="accent-color:var(--y)"/> Macro</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);cursor:pointer"><input type="checkbox" class="nl-cat" value="fixed-income" style="accent-color:var(--y)"/> Fixed Income</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);cursor:pointer"><input type="checkbox" class="nl-cat" value="currency" style="accent-color:var(--y)"/> Currency</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);cursor:pointer"><input type="checkbox" class="nl-cat" value="alternatives" style="accent-color:var(--y)"/> Alternative Investment</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);cursor:pointer"><input type="checkbox" class="nl-cat" value="vol-liq" style="accent-color:var(--y)"/> Vol & Liquidity</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);cursor:pointer"><input type="checkbox" class="nl-cat" value="pe-vc" style="accent-color:var(--y)"/> PE / VC</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);cursor:pointer"><input type="checkbox" class="nl-cat" value="risk" style="accent-color:var(--y)"/> Risk Management</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);cursor:pointer"><input type="checkbox" class="nl-cat" value="others" style="accent-color:var(--y)"/> Others</label>
+        </div>
+      </div>
+      <p style="font-size:11px;color:var(--t3);line-height:1.5">Your email is stored securely. No spam — only new research notifications.</p>
+    </div>
+    <div class="ma">
+      <button class="btn-c" onclick="closeNewsletterModal()">Cancel</button>
+      <button class="btn-s" id="nl-btn" onclick="subscribeNewsletter()">Subscribe</button>
+    </div>
+  </div>
+</div>
+
+<!-- ANALYTICS MODAL -->
+<div class="bd" id="analytics-bd">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-t">Visitor Analytics</div>
+    <div id="analytics-content"></div>
+    <div class="ma"><button class="btn-c" onclick="closeAnalytics()">Close</button></div>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
@@ -1005,6 +1170,7 @@ function applyAdminUI(){
   document.getElementById('admin-badge').className = 'admin-badge'+(isAdmin?' on':'');
   document.getElementById('btn-admin').textContent = isAdmin ? 'Logout Admin' : 'Admin Login';
   document.getElementById('btn-up-nav').className = 'btn-up-nav'+(isAdmin?' on':'');
+  document.getElementById('btn-analytics').style.display = isAdmin?'inline-block':'none';
   document.getElementById('home-up-btn').style.display = isAdmin ? 'inline-block' : 'none';
   document.getElementById('d-add-btn').className = 'd-add-btn'+(isAdmin?' on':'');
   if(currentView==='section') renderRows();
@@ -1108,10 +1274,8 @@ function renderDrawer(){
 // ══════════════════════════════════════════
 function showHome(){
   currentView='home'; activeSec=null; activeSub='All';
-  document.getElementById('home-view').classList.add('active');
-  document.getElementById('section-view').classList.remove('active');
-  document.getElementById('about-view').classList.remove('active');
-  document.getElementById('track-view').classList.remove('active');
+  ['home-view'].forEach(id=>document.getElementById(id)?.classList.add('active'));
+  ['section-view','about-view','track-view'].forEach(id=>document.getElementById(id)?.classList.remove('active'));
   closeComments(); renderDrawer(); renderHomeGrid(); renderLatestReports();
   document.getElementById('dnav-home').className='dnav-item active';
   document.getElementById('dnav-about').className='dnav-item';
@@ -1128,7 +1292,7 @@ function goSection(s){
   document.getElementById('dnav-home').className='dnav-item';
   document.getElementById('dnav-about').className='dnav-item';
   document.getElementById('dnav-track').className='dnav-item';
-  closeComments(); renderDrawer(); renderSection();
+  closeComments(); renderDrawer(); renderSection(); trackSectionView(s);
   window.scrollTo({top:0,behavior:'smooth'});
   document.querySelector('.sv-body')?.scrollTo({top:0});
   history.pushState({view:'section',sec:s},'','#'+s);
@@ -1142,7 +1306,35 @@ function renderHomeGrid(){
   const statsEl = document.getElementById('home-stats');
   if(statsEl && total>0) statsEl.textContent = total+' report'+(total!==1?'s':'')+' across '+sections.length+' categories';
   renderLatestReports();
-  document.getElementById('home-grid').innerHTML = sections.map(s=>{
+  renderPinnedReports();
+
+  // New 2x5 category grid between latest and newsletter
+  const catGrid = document.getElementById('home-cat-grid');
+  if(catGrid){
+    catGrid.innerHTML = sections.map(s=>{
+      const cnt = reports.filter(r=>r.sec===s).length;
+      const col = SCOL[s]||'#888';
+      return `<button onclick="goSection('${s}')" style="
+        display:flex;align-items:center;gap:12px;
+        background:var(--bg2);border:1px solid var(--border);border-radius:10px;
+        padding:14px 16px;cursor:pointer;text-align:left;
+        transition:all .13s;-webkit-tap-highlight-color:transparent;
+        border-left:3px solid ${col};" 
+        onmouseover="this.style.background='var(--bg3)';this.style.borderColor='${col}'"
+        onmouseout="this.style.background='var(--bg2)';this.style.borderLeftColor='${col}';this.style.borderTopColor='var(--border)';this.style.borderRightColor='var(--border)';this.style.borderBottomColor='var(--border)'">
+        <div style="width:34px;height:34px;border-radius:8px;background:${col}18;color:${col};display:flex;align-items:center;justify-content:center;flex-shrink:0">${ICONS[s]||''}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:600;color:var(--text);letter-spacing:-0.01em;line-height:1.2;margin-bottom:2px">${SLBL[s]||s}</div>
+          <div style="font-family:var(--mono);font-size:10px;color:#ffffff;opacity:0.6">${cnt} report${cnt!==1?'s':''}</div>
+        </div>
+        <div style="font-size:11px;color:var(--t3)">→</div>
+      </button>`;
+    }).join('');
+  }
+
+  // Keep hidden home-grid in sync too (used by drawer)
+  const hg = document.getElementById('home-grid');
+  if(hg) hg.innerHTML = sections.map(s=>{
     const cnt = reports.filter(r=>r.sec===s).length;
     const col = SCOL[s]||'#888';
     return `<button class="hcard" onclick="goSection('${s}')">
@@ -1182,7 +1374,7 @@ function renderRows(){
   let f = reports.filter(r=>r.sec===activeSec);
   if(activeSub!=='All') f = f.filter(r=>r.sub===activeSub);
   if(searchQ) f = f.filter(r=>(r.title||'').toLowerCase().includes(searchQ)||(r.thesis||'').toLowerCase().includes(searchQ)||(r.sub||'').toLowerCase().includes(searchQ));
-  f.sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||''));
+  f.sort((a,b)=>{ const ap=(a.tags||[]).includes('Pinned')?1:0; const bp=(b.tags||[]).includes('Pinned')?1:0; if(ap!==bp)return bp-ap; return b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||''); });
   const total = reports.filter(r=>r.sec===activeSec).length;
   document.getElementById('sv-cnt').textContent = `${total} report${total!==1?'s':''}`;
   const el = document.getElementById('rlist');
@@ -1226,8 +1418,9 @@ function renderRows(){
         <div class="r-time">${r.time||'—'}</div>
       </div>
       <div class="r-main">
-        <div class="r-title">${r.title}</div>
+        <div class="r-title">${(r.tags||[]).includes('Pinned')?'⭐ ':''} ${r.title}</div>
         <div class="r-sub">${r.sub}</div>
+        ${(r.tags&&r.tags.length)?'<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">'+r.tags.map(t=>`<span class="report-tag ${getTagClass(t)}">${t==='Pinned'?'📌 Pinned':t}</span>`).join('')+'</div>':''}
       </div>
       <div class="r-thesis" title="${(r.thesis||'').replace(/"/g,'&quot;')}">${r.thesis||'—'}</div>
       <div><span class="hz ${HZC[r.hz]||''}">${HZL[r.hz]||r.hz}</span></div>
@@ -1368,7 +1561,7 @@ async function submitReport(){
     date:document.getElementById('u-date').value||now.toISOString().split('T')[0],
     time:String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),
     pdfUrl:document.getElementById('u-drivelink').value.trim()||null,
-    fileName:null, comments:[],
+    fileName:null, comments:[], tags:[...selectedTags],
   };
   const btn=document.getElementById('save-btn');
   btn.textContent='Saving…'; btn.disabled=true;
@@ -1376,7 +1569,7 @@ async function submitReport(){
     const {error}=await sb.from('reports').insert([{
       id:newR.id, sec:newR.sec, sub:newR.sub, title:newR.title,
       hz:newR.hz, thesis:newR.thesis, date:newR.date, time:newR.time,
-      pdf_url:newR.pdfUrl||null, file_name:null, comments:[],
+      pdf_url:newR.pdfUrl||null, file_name:null, comments:[], tags:newR.tags||[],
     }]);
     if(error){ showToast('Save failed: '+error.message); btn.textContent='Save Report'; btn.disabled=false; return; }
     reports.unshift(newR);
@@ -1509,12 +1702,58 @@ async function saveEdit(){
 
 
 // ══════════════════════════════════════════
+
+function renderPinnedReports(){
+  const pinned = reports.filter(r=>(r.tags||[]).includes('Pinned'));
+  const sec = document.getElementById('pinned-section');
+  const el = document.getElementById('pinned-reports');
+  if(!sec||!el) return;
+  if(!pinned.length){ sec.style.display='none'; return; }
+  sec.style.display='block';
+  el.innerHTML = pinned.map(r=>{
+    const col = SCOL[r.sec]||'#888';
+    return `<div style="background:var(--bg2);border:1px solid var(--yb);border-radius:10px;padding:16px;cursor:pointer;transition:background .13s;position:relative" onclick="goSection('${r.sec}')" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background='var(--bg2)'">
+      <div style="position:absolute;top:12px;right:12px;font-size:13px">⭐</div>
+      <div style="font-family:var(--mono);font-size:9px;color:${col};letter-spacing:0.06em;margin-bottom:6px;text-transform:uppercase">${SLBL[r.sec]||r.sec}</div>
+      <div style="font-size:13px;font-weight:600;color:var(--text);letter-spacing:-0.01em;line-height:1.35;margin-bottom:5px;padding-right:20px">${r.title}</div>
+      <div style="font-size:11px;color:var(--t2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${r.thesis||''}</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--t3);margin-top:8px">${fmtDate(r.date)}</div>
+    </div>`;
+  }).join('');
+}
+
 // LATEST REPORTS ON HOME
 // ══════════════════════════════════════════
 function renderLatestReports(){
+  // Render pinned reports
+  const pinned = reports.filter(r=>(r.tags||[]).includes('Pinned'));
+  const pinnedSec = document.getElementById('pinned-section');
+  const pinnedEl = document.getElementById('pinned-reports');
+  if(pinnedSec && pinnedEl){
+    if(pinned.length){
+      pinnedSec.style.display='block';
+      pinnedEl.innerHTML = pinned.map(r=>{
+        const col=SCOL[r.sec]||'#888';
+        return `<div onclick="goSection('${r.sec}')" style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:background .13s;position:relative" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background='var(--bg2)'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+            <div style="width:7px;height:7px;border-radius:50%;background:${col};flex-shrink:0"></div>
+            <span style="font-family:var(--mono);font-size:9px;color:var(--t2)">${SLBL[r.sec]||r.sec} · ${r.sub}</span>
+            <span style="margin-left:auto;font-size:12px">📌</span>
+          </div>
+          <div style="font-size:13px;font-weight:600;color:var(--text);line-height:1.35;margin-bottom:6px;letter-spacing:-0.01em">${r.title}</div>
+          <div style="font-size:11px;color:var(--t2);line-height:1.5">${r.thesis||''}</div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--t3);margin-top:8px">${fmtDate(r.date)}</div>
+        </div>`;
+      }).join('');
+    } else {
+      pinnedSec.style.display='none';
+    }
+  }
+
+  // Render latest reports
   const el = document.getElementById('latest-reports');
   if(!el) return;
-  const latest = [...reports].sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||'')).slice(0,5);
+  const latest = [...reports].sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||'')).slice(0,3);
   if(!latest.length){
     el.innerHTML='<div style="padding:20px 16px;font-family:var(--mono);font-size:10px;color:var(--t3);text-align:center">No reports yet</div>';
     return;
@@ -1577,14 +1816,13 @@ function showTrack(){
   document.getElementById('about-view').classList.remove('active');
   document.getElementById('track-view').classList.add('active');
   closeComments(); closeDrawer();
-  document.getElementById('dnav-home').className='dnav-item';
-  document.getElementById('dnav-about').className='dnav-item';
-  document.getElementById('dnav-track').className='dnav-item active';
-  document.getElementById('track-admin-bar').style.display=isAdmin?'block':'none';
-  document.getElementById('track-actions-col').style.display=isAdmin?'table-cell':'none';
+  ['dnav-home','dnav-about'].forEach(id=>{ const el=document.getElementById(id); if(el) el.className='dnav-item'; });
+  const dt=document.getElementById('dnav-track'); if(dt) dt.className='dnav-item active';
+  const tab=document.getElementById('track-admin-bar'); if(tab) tab.style.display=isAdmin?'block':'none';
+  const tac=document.getElementById('track-actions-col'); if(tac) tac.style.display=isAdmin?'table-cell':'none';
   window.scrollTo({top:0,behavior:'smooth'});
   history.pushState({view:'track'},'','#track');
-  document.getElementById('track-admin-bar').style.display = isAdmin?'block':'none';
+  renderFilterBar();
   renderTrackRecord();
 }
 
@@ -1624,29 +1862,32 @@ function renderTrackStats(){
 }
 
 function renderFilterBar(){
-  const filters = [
-    {key:'all', label:'All'},
-    {key:'active', label:'Active'},
-    {key:'correct', label:'Correct'},
-    {key:'incorrect', label:'Incorrect'},
-    {key:'partial', label:'Partial'},
-    {key:'revised', label:'Revised'},
-  ];
-  document.getElementById('track-filter-bar').innerHTML = filters.map(f=>`
-    <button onclick="setTrackFilter('${f.key}')"
-      style="font-family:var(--mono);font-size:9px;letter-spacing:0.07em;text-transform:uppercase;
-      background:${trackFilter===f.key?'var(--y)':'var(--bg2)'};
-      color:${trackFilter===f.key?'#000':'var(--t3)'};
-      border:1px solid ${trackFilter===f.key?'var(--y)':'var(--border2)'};
-      border-radius:980px;padding:4px 12px;cursor:pointer;white-space:nowrap;transition:all .12s">
-      ${f.label}
-    </button>`).join('');
-}
+  // Status filters
+  const statuses = [{key:'all',label:'All'},{key:'active',label:'🟡 Active'},{key:'correct',label:'✅ Correct'},{key:'incorrect',label:'❌ Incorrect'},{key:'partial',label:'🟠 Partial'},{key:'revised',label:'🔄 Revised'}];
+  const statusEl = document.getElementById('track-filter-status');
+  if(statusEl) statusEl.innerHTML = statuses.map(f=>`<button class="tf-btn${trackFilterStatus===f.key?' active':''}" onclick="setTFS('${f.key}')">${f.label}</button>`).join('');
 
-function setTrackFilter(f){ trackFilter=f; renderFilterBar(); renderTrackList(); }
+  // Asset filters
+  const assets = ['all',...new Set(trackCalls.map(c=>c.asset).filter(Boolean))];
+  const assetEl = document.getElementById('track-filter-asset');
+  if(assetEl) assetEl.innerHTML = assets.map(a=>`<button class="tf-btn${trackFilterAsset===a?' active':''}" onclick="setTFA('${a}')">${a==='all'?'All Assets':a}</button>`).join('');
+
+  // Horizon filters
+  const horizons = ['all','Short-term','Medium-term','Long-term','High Frequency'];
+  const hzEl = document.getElementById('track-filter-hz');
+  if(hzEl) hzEl.innerHTML = horizons.map(h=>`<button class="tf-btn${trackFilterHz===h?' active':''}" onclick="setTFH('${h}')">${h==='all'?'All Horizons':h}</button>`).join('');
+}
+function setTFS(v){ trackFilterStatus=v; renderFilterBar(); renderTrackList(); }
+function setTFA(v){ trackFilterAsset=v; renderFilterBar(); renderTrackList(); }
+function setTFH(v){ trackFilterHz=v; renderFilterBar(); renderTrackList(); }
+
+function setTrackFilter(f){ trackFilter=f; renderFilterBar(); renderTrackList(); } // legacy
 
 function renderTrackList(){
-  let calls = trackFilter==='all' ? [...trackCalls] : trackCalls.filter(c=>c.outcome===trackFilter);
+  let calls = [...trackCalls];
+  if(trackFilterStatus!=='all') calls=calls.filter(c=>c.outcome===trackFilterStatus);
+  if(trackFilterAsset!=='all') calls=calls.filter(c=>c.asset===trackFilterAsset);
+  if(trackFilterHz!=='all') calls=calls.filter(c=>c.horizon===trackFilterHz);
   // sort: active first, then due, then closed
   calls.sort((a,b)=>{
     const order = {active:0,revised:1,partial:2,correct:3,incorrect:4};
@@ -1740,7 +1981,10 @@ function renderTrackRow(c){
       <div class="${timer.cls}"><span class="ot-dot ${timer.dot}"></span>${timer.text}</div>
       <div class="ot-timer-sub">${timer.sub}</div>
     </td>
-    <td><div class="ot-thesis">${c.thesis||'—'}</div></td>
+    <td>
+      <div class="ot-thesis">${c.thesis||'—'}</div>
+      ${c.linked_report?`<div style="margin-top:5px"><a href="#" onclick="openLinkedReport('${c.id}')" style="font-family:var(--mono);font-size:9px;color:var(--y);text-decoration:none;border:1px solid var(--yb);background:var(--ys);padding:2px 8px;border-radius:4px">View Report ↗</a></div>`:''}
+    </td>
     ${adminBtns}
   </tr>`;
 }
@@ -1775,6 +2019,12 @@ function openTrackModal(id){
     document.getElementById('tr-outcome').value='active';
     document.getElementById('tr-horizon').value='Medium-term';
   }
+  // Populate linked report dropdown
+  const lr = document.getElementById('tr-linked-report');
+  if(lr){
+    lr.innerHTML = '<option value="">— No linked report —</option>' +
+      reports.map(r=>`<option value="${r.id}"${(id&&trackCalls.find(x=>x.id===id)?.linked_report===r.id)?' selected':''}>${SLBL[r.sec]||r.sec}: ${r.title.substring(0,40)}</option>`).join('');
+  }
   document.getElementById('track-bd').classList.add('open');
   document.body.classList.add('modal-open');
   setTimeout(()=>document.getElementById('tr-title').focus(),150);
@@ -1785,6 +2035,14 @@ function closeTrackModal(){
   editingTrackId=null;
 }
 function editTrackCall(id){ openTrackModal(id); }
+function openLinkedReport(callId){
+  const c = trackCalls.find(x=>x.id===callId);
+  if(!c||!c.linked_report) return;
+  const r = reports.find(x=>x.id===c.linked_report);
+  if(!r) return;
+  goSection(r.sec);
+  showToast('Showing: '+r.title);
+}
 async function deleteTrackCall(id){
   if(!confirm('Delete this call?')) return;
   try{
@@ -1814,6 +2072,7 @@ async function saveTrackCall(){
     current_level:(document.getElementById('tr-current').value||'').trim(),
     target_level:(document.getElementById('tr-target-level').value||'').trim(),
     stop_loss:(document.getElementById('tr-stop').value||'').trim(),
+    linked_report:document.getElementById('tr-linked-report')?.value||null,
   };
   try{
     if(editingTrackId){
@@ -1842,13 +2101,350 @@ async function loadTrackCalls(){
     const {data,error}=await sb.from('track_calls').select('*').order('date',{ascending:false}).order('id',{ascending:false});
     if(!error&&data) trackCalls=data;
   }catch(e){ trackCalls=[]; }
-  if(currentView==='track') renderTrackRecord();
+  if(currentView==='track'){ renderFilterBar(); renderTrackRecord(); }
 }
+
+
+// ══════════════════════════════════════════
+// GLOBAL SEARCH
+// ══════════════════════════════════════════
+let searchOpen = false;
+function openGlobalSearch(){ searchOpen=true; }
+function globalSearch(q){
+  const res = document.getElementById('global-search-results');
+  const query = (q||'').toLowerCase().trim();
+  if(!query){ res.classList.remove('show'); return; }
+  const matches = reports.filter(r=>
+    (r.title||'').toLowerCase().includes(query)||
+    (r.thesis||'').toLowerCase().includes(query)||
+    (r.sub||'').toLowerCase().includes(query)||
+    (SLBL[r.sec]||'').toLowerCase().includes(query)
+  ).slice(0,8);
+  if(!matches.length){
+    res.innerHTML='<div class="gs-empty">No reports found for "'+q+'"</div>';
+  } else {
+    res.innerHTML = matches.map(r=>{
+      const col = SCOL[r.sec]||'#888';
+      return `<div class="gs-result" onclick="goSection('${r.sec}');closeGlobalSearch()">
+        <div class="gs-dot" style="background:${col}"></div>
+        <div class="gs-info">
+          <div class="gs-title">${r.title}</div>
+          <div class="gs-meta">${SLBL[r.sec]||r.sec} · ${r.sub} · ${fmtDate(r.date)}</div>
+        </div>
+        <div class="gs-arrow">→</div>
+      </div>`;
+    }).join('');
+  }
+  res.classList.add('show');
+}
+function closeGlobalSearch(){
+  document.getElementById('global-search').value='';
+  document.getElementById('global-search-results').classList.remove('show');
+  searchOpen=false;
+}
+document.addEventListener('click',e=>{
+  const wrap = document.getElementById('global-search-wrap');
+  if(wrap && !wrap.contains(e.target)) closeGlobalSearch();
+});
+
+// ══════════════════════════════════════════
+// SHARE REPORT
+// ══════════════════════════════════════════
+function shareReport(id){
+  const r = reports.find(x=>x.id===id); if(!r) return;
+  const text = `${r.title} — ${SLBL[r.sec]||r.sec} research by Fin.Angle`;
+  const url = window.location.href.split('#')[0]+'#'+r.sec;
+  if(navigator.share){
+    navigator.share({title:'Fin.Angle',text,url}).catch(()=>{});
+  } else {
+    navigator.clipboard.writeText(url+' — '+text)
+      .then(()=>showToast('Link copied to clipboard ✓'))
+      .catch(()=>showToast('Copy: '+url));
+  }
+}
+
+// ══════════════════════════════════════════
+// TAGS SYSTEM
+// ══════════════════════════════════════════
+let selectedTags = [];
+function toggleTag(btn){
+  const tag = btn.dataset.tag;
+  if(selectedTags.includes(tag)){
+    selectedTags = selectedTags.filter(t=>t!==tag);
+    btn.classList.remove('selected');
+  } else {
+    selectedTags.push(tag);
+    btn.classList.add('selected');
+  }
+}
+function resetTags(){
+  selectedTags=[];
+  document.querySelectorAll('.tag-opt').forEach(b=>b.classList.remove('selected'));
+}
+function getTagClass(tag){
+  const map = {'Must Read':'must-read','High Conviction':'high-conv','Educational':'educational','Trade Idea':'trade-idea','Pinned':'pinned'};
+  return map[tag]||'';
+}
+
+// ══════════════════════════════════════════
+// PINNED REPORTS on home
+// ══════════════════════════════════════════
+function getPinnedReports(){
+  return reports.filter(r=>(r.tags||[]).includes('Pinned'));
+}
+
+// ══════════════════════════════════════════
+
+// ══════════════════════════════════════════
+// ANALYTICS (admin only)
+// ══════════════════════════════════════════
+function openAnalytics(){
+  if(!isAdmin){showToast('Admin access required.');return;}
+  const a = getAnalytics();
+  document.getElementById('analytics-content').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px">
+      <div style="background:var(--bg3);border-radius:8px;padding:14px">
+        <div style="font-family:var(--mono);font-size:9px;color:var(--t3);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.08em">Today</div>
+        <div style="font-size:24px;font-weight:600;color:var(--y)">${a.today}</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--t3);margin-top:2px">page views</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:8px;padding:14px">
+        <div style="font-family:var(--mono);font-size:9px;color:var(--t3);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.08em">Last 7 days</div>
+        <div style="font-size:24px;font-weight:600;color:var(--text)">${a.week}</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--t3);margin-top:2px">page views</div>
+      </div>
+    </div>
+    <div style="background:var(--bg3);border-radius:8px;padding:14px;margin-bottom:10px">
+      <div style="font-family:var(--mono);font-size:9px;color:var(--t3);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.08em">Most viewed sections</div>
+      ${Object.entries(a.sections).sort((x,y)=>y[1]-x[1]).slice(0,5).map(([sec,cnt])=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:12px;color:var(--text)">${SLBL[sec]||sec}</span>
+          <span style="font-family:var(--mono);font-size:11px;color:var(--y)">${cnt}</span>
+        </div>`).join('')}
+    </div>
+    <div style="font-family:var(--mono);font-size:9px;color:var(--t3);line-height:1.6">Analytics are tracked locally in your browser. They reset if browser data is cleared. For full analytics, integrate Google Analytics.</div>
+  `;
+  document.getElementById('analytics-bd').classList.add('open');
+  document.body.classList.add('modal-open');
+}
+function closeAnalytics(){
+  document.getElementById('analytics-bd').classList.remove('open');
+  document.body.classList.remove('modal-open');
+}
+
+// VISITOR ANALYTICS (admin only)
+// ══════════════════════════════════════════
+function trackVisit(){
+  try{
+    const today = new Date().toISOString().split('T')[0];
+    const key = 'fa_visits_'+today;
+    const count = parseInt(localStorage.getItem(key)||'0')+1;
+    localStorage.setItem(key, count);
+    // Track page views per section
+    const views = JSON.parse(localStorage.getItem('fa_section_views')||'{}');
+    views['home'] = (views['home']||0)+1;
+    localStorage.setItem('fa_section_views', JSON.stringify(views));
+  }catch(e){}
+}
+function trackSectionView(sec){
+  try{
+    const views = JSON.parse(localStorage.getItem('fa_section_views')||'{}');
+    views[sec] = (views[sec]||0)+1;
+    localStorage.setItem('fa_section_views', JSON.stringify(views));
+  }catch(e){}
+}
+function getAnalytics(){
+  const today = new Date().toISOString().split('T')[0];
+  const todayViews = parseInt(localStorage.getItem('fa_visits_'+today)||'0');
+  // Last 7 days
+  let weekTotal = 0;
+  for(let i=0;i<7;i++){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const k = 'fa_visits_'+d.toISOString().split('T')[0];
+    weekTotal += parseInt(localStorage.getItem(k)||'0');
+  }
+  const sectionViews = JSON.parse(localStorage.getItem('fa_section_views')||'{}');
+  const topSection = Object.entries(sectionViews).sort((a,b)=>b[1]-a[1])[0];
+  return { todayViews, weekTotal, topSection: topSection?`${SLBL[topSection[0]]||topSection[0]} (${topSection[1]})`: '—' };
+}
+
+// ══════════════════════════════════════════
+// NEWSLETTER SIGNUP
+// ══════════════════════════════════════════
+async function subscribeNewsletter(){
+  const emailEl = document.getElementById('nl-email');
+  const email = (emailEl?.value||'').trim();
+
+  // Validate email
+  if(!email || !email.includes('@') || !email.includes('.')){
+    if(emailEl){ emailEl.style.borderColor='var(--red)'; setTimeout(()=>emailEl.style.borderColor='',2000); }
+    showToast('Please enter a valid email address.');
+    return;
+  }
+
+  // Get selected checkboxes
+  const checkedCats = Array.from(document.querySelectorAll('.nl-cat:checked')).map(c=>c.value);
+  // Also check toggle buttons
+  const toggleCats = Array.from(document.querySelectorAll('#nl-modal-cats .nl-cat.sel')).map(b=>b.dataset.sec||b.textContent.trim());
+  const categories = checkedCats.length ? checkedCats : toggleCats;
+
+  if(!categories.length){
+    showToast('Please select at least one category.');
+    return;
+  }
+
+  const btn = document.getElementById('nl-btn');
+  const originalText = btn ? btn.textContent : 'Subscribe';
+  if(btn){ btn.textContent='Subscribing…'; btn.disabled=true; }
+
+  try{
+    const {error} = await sb.from('newsletter').insert([{
+      id: 'nl'+Date.now(),
+      email: email,
+      categories: categories,
+      name: (document.getElementById('nl-name')?.value||'').trim(),
+      subscribed_at: new Date().toISOString()
+    }]);
+
+    if(error){
+      if(error.code==='23505' || (error.message||'').includes('duplicate')){
+        // Already subscribed — treat as success
+        showToast('Already subscribed! We have your email ✓');
+        closeNewsletterModal();
+      } else {
+        console.error('Supabase newsletter error:', JSON.stringify(error));
+        showToast('Subscribe failed: '+( error.message||'Check Supabase table exists'));
+      }
+    } else {
+      // Success
+      if(emailEl) emailEl.value = '';
+      document.querySelectorAll('.nl-cat').forEach(el=>{
+        if(el.type==='checkbox') el.checked=false;
+        else el.classList.remove('sel');
+      });
+      showToast('Subscribed! You will receive updates for selected categories ✓');
+      closeNewsletterModal();
+    }
+  } catch(e){
+    console.error('Newsletter network error:', e);
+    showToast('Network error. Please check internet and try again.');
+  }
+
+  if(btn){ btn.textContent=originalText; btn.disabled=false; }
+}
+function openNewsletterModal(){
+  // Populate category toggle buttons dynamically
+  const catEl = document.getElementById('nl-modal-cats');
+  if(catEl){
+    catEl.innerHTML = sections.map(s=>
+      `<button class="nl-cat" data-sec="${s}" onclick="this.classList.toggle('sel')" style="margin:0">${SLBL[s]||s}</button>`
+    ).join('');
+  }
+  document.getElementById('nl-bd').classList.add('open');
+  document.body.classList.add('modal-open');
+  setTimeout(()=>document.getElementById('nl-email')?.focus(),150);
+}
+function closeNewsletterModal(){
+  const el = document.getElementById('nl-bd');
+  if(el) el.classList.remove('open');
+  document.body.classList.remove('modal-open');
+}
+
+// ══════════════════════════════════════════
+// TRACKER MULTI-FILTER
+// ══════════════════════════════════════════
+let trackFilterStatus = 'all';
+let trackFilterAsset = 'all';
+let trackFilterHz = 'all';
+
+function renderAllTrackFilters(){
+  // Status filter
+  const statuses = [{v:'all',l:'All'},{v:'active',l:'🟡 Active'},{v:'correct',l:'✅ Correct'},{v:'incorrect',l:'❌ Incorrect'},{v:'partial',l:'🟠 Partial'},{v:'revised',l:'🔄 Revised'}];
+  const sEl = document.getElementById('track-filter-status');
+  if(sEl) sEl.innerHTML = statuses.map(s=>`<button class="stab${trackFilterStatus===s.v?' active':''}" onclick="setTrackStatus('${s.v}')">${s.l}</button>`).join('');
+
+  // Asset filter
+  const assets = ['all',...new Set(trackCalls.map(c=>c.asset).filter(Boolean))];
+  const aEl = document.getElementById('track-filter-asset');
+  if(aEl) aEl.innerHTML = assets.map(a=>`<button class="stab${trackFilterAsset===a?' active':''}" style="font-size:10px" onclick="setTrackAsset('${a}')">${a==='all'?'All Assets':a}</button>`).join('');
+
+  // Horizon filter
+  const horizons = [{v:'all',l:'All Horizons'},{v:'Short-term',l:'Short'},{v:'Medium-term',l:'Medium'},{v:'Long-term',l:'Long'}];
+  const hEl = document.getElementById('track-filter-hz');
+  if(hEl) hEl.innerHTML = horizons.map(h=>`<button class="stab${trackFilterHz===h.v?' active':''}" style="font-size:10px" onclick="setTrackHz('${h.v}')">${h.l}</button>`).join('');
+}
+function setTrackStatus(v){ trackFilterStatus=v; renderAllTrackFilters(); renderTrackList(); }
+function setTrackAsset(v){ trackFilterAsset=v; renderAllTrackFilters(); renderTrackList(); }
+function setTrackHz(v){ trackFilterHz=v; renderAllTrackFilters(); renderTrackList(); }
+
+// ══════════════════════════════════════════
+// UPDATE submitReport to save tags
+// ══════════════════════════════════════════
+const _origOpenUpModal = openUpModal;
+openUpModal = function(){
+  _origOpenUpModal();
+  resetTags();
+  // populate linked report dropdown in track modal too
+};
+
+// ══════════════════════════════════════════
+// LINK REPORT TO OUTLOOK — populate dropdown
+// ══════════════════════════════════════════
+function populateLinkedReportDropdown(){
+  const sel = document.getElementById('tr-linked-report');
+  if(!sel) return;
+  sel.innerHTML = '<option value="">No linked report</option>' +
+    reports.map(r=>`<option value="${r.id}">${r.title} (${SLBL[r.sec]||r.sec})</option>`).join('');
+}
+
+// Patch openTrackModal to populate linked reports and current level
+const _origOpenTrackModal = openTrackModal;
+openTrackModal = function(id){
+  _origOpenTrackModal(id);
+  populateLinkedReportDropdown();
+  if(id){
+    const c = trackCalls.find(x=>x.id===id);
+    if(c){
+      if(document.getElementById('tr-current')) document.getElementById('tr-current').value = c.current_level||'';
+      if(document.getElementById('tr-entry')) document.getElementById('tr-entry').value = c.entry_level||'';
+      if(document.getElementById('tr-tlevel')) document.getElementById('tr-tlevel').value = c.target_level||'';
+      if(document.getElementById('tr-sl')) document.getElementById('tr-sl').value = c.stop_loss||'';
+      if(document.getElementById('tr-hz')) document.getElementById('tr-hz').value = c.horizon||'Short-term';
+      if(document.getElementById('tr-linked-report')) document.getElementById('tr-linked-report').value = c.linked_report_id||'';
+    }
+  }
+};
+
+// ══════════════════════════════════════════
+// ANALYTICS DISPLAY (admin only)
+// ══════════════════════════════════════════
+function showAnalyticsBanner(){
+  if(!isAdmin) return;
+  const a = getAnalytics();
+  const existing = document.getElementById('analytics-banner');
+  if(existing) existing.remove();
+  const div = document.createElement('div');
+  div.id = 'analytics-banner';
+  div.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:400;background:var(--bg2);border:1px solid var(--yb);border-radius:10px;padding:12px 16px;font-family:var(--mono);font-size:10px;color:var(--t2);line-height:1.8;box-shadow:0 4px 16px rgba(0,0,0,.5)';
+  div.innerHTML = `<div style="font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--y);margin-bottom:6px">Analytics (Admin)</div>
+    <div>Today: <span style="color:var(--text)">${a.todayViews} views</span></div>
+    <div>This week: <span style="color:var(--text)">${a.weekTotal} views</span></div>
+    <div>Top section: <span style="color:var(--text)">${a.topSection}</span></div>
+    <button onclick="this.parentElement.remove()" style="margin-top:8px;font-size:9px;color:var(--t3);background:none;border:none;cursor:pointer;letter-spacing:0.06em;text-transform:uppercase">Close</button>`;
+  document.body.appendChild(div);
+}
+
+// Patch applyAdminUI to show analytics
+const _origApplyAdminUI = applyAdminUI;
+applyAdminUI = function(){
+  _origApplyAdminUI();
+  if(isAdmin) showAnalyticsBanner();
+};
 
 // KEYBOARD
 // ══════════════════════════════════════════
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){ closePDF(); closeDrawer(); closeComments(); closeAdminModal(); closeDelModal(); closeEditModal(); closeTrackModal(); }
+  if(e.key==='Escape'){ closePDF(); closeDrawer(); closeComments(); closeAdminModal(); closeDelModal(); closeEditModal(); closeTrackModal(); closeNlModal(); closeAnalytics(); closeGlobalSearch&&closeGlobalSearch(); }
 });
 
 // BACK BUTTON — intercept browser back and navigate within site
@@ -1869,6 +2465,7 @@ window.addEventListener('resize',()=>{ clearTimeout(resizeTimer); resizeTimer=se
 // INIT
 // ══════════════════════════════════════════
 history.replaceState({view:'home',sec:null},'','#home');
+trackVisit();
 renderDrawer();
 renderHomeGrid();
 renderLatestReports();
