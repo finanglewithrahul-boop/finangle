@@ -6,7 +6,7 @@
 <title>Fin.Angle — Comprehensive Financial Outlook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -16,10 +16,10 @@
   --text:#eeeeec;--t2:#888;--t3:#606060;
   --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.10);
   --green:#27ae60;--red:#c0392b;--red-bg:rgba(192,57,43,0.10);--red-b:rgba(192,57,43,0.28);
-  --serif:'Sora','Inter',system-ui,sans-serif;
-  --sans:'Inter',system-ui,sans-serif;
-  --mono:'JetBrains Mono',monospace;
-  --data:'IBM Plex Mono','JetBrains Mono',monospace;
+  --serif:'Outfit',system-ui,sans-serif;
+  --sans:'Plus Jakarta Sans','DM Sans',system-ui,sans-serif;
+  --mono:'DM Sans',system-ui,sans-serif;
+  --data:'DM Sans',system-ui,sans-serif;
   --nav-h:56px;--drawer-w:300px;
 }
 html,body{height:100%;-webkit-font-smoothing:antialiased}
@@ -31,7 +31,7 @@ button,input,select,textarea{font-family:var(--sans)}
 .outlook-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:24px}
 .outlook-table{width:100%;min-width:900px;border-collapse:collapse;background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden}
 .outlook-table thead tr{background:var(--bg3);border-bottom:1px solid var(--border2)}
-.outlook-table thead th{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);padding:10px 12px;text-align:left;font-weight:500;white-space:nowrap;border-right:1px solid var(--border)}
+.outlook-table thead th{font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--t3);padding:10px 12px;text-align:left;font-weight:500;white-space:nowrap;border-right:1px solid var(--border)}
 .outlook-table thead th:last-child{border-right:none}
 .outlook-table tbody tr{border-bottom:1px solid var(--border);transition:background .12s;cursor:default}
 .outlook-table tbody tr:last-child{border-bottom:none}
@@ -40,54 +40,54 @@ button,input,select,textarea{font-family:var(--sans)}
 .closed-row,.outlook-table tbody tr.closed-row{opacity:0.88!important}
 .outlook-table td{padding:12px 12px;vertical-align:middle;border-right:1px solid var(--border);font-size:12px}
 .outlook-table td:last-child{border-right:none}
-.ot-asset-name{font-size:13px;font-weight:600;color:var(--text);line-height:1.2;letter-spacing:-0.01em}
-.ot-asset-sub{font-family:var(--mono);font-size:9px;color:var(--t3);margin-top:2px}
-.ot-hz{font-family:var(--mono);font-size:9px;color:var(--t3);border:1px solid var(--border2);border-radius:3px;padding:2px 5px;margin-top:4px;display:inline-block}
-.ot-badge{font-family:var(--mono);font-size:9px;font-weight:500;padding:3px 10px;border-radius:980px;white-space:nowrap;display:inline-block}
+.ot-asset-name{font-size:14px;font-weight:600;color:var(--text);line-height:1.2;letter-spacing:-0.01em}
+.ot-asset-sub{font-family:var(--sans);font-size:10px;color:var(--t3);margin-top:2px}
+.ot-hz{font-family:var(--sans);font-size:10px;font-weight:500;color:var(--t3);border:1px solid var(--border2);border-radius:3px;padding:2px 5px;margin-top:4px;display:inline-block}
+.ot-badge{font-family:var(--sans);font-size:10px;font-weight:600;padding:3px 10px;border-radius:980px;white-space:nowrap;display:inline-block}
 .ot-bull{background:rgba(39,174,96,0.12);color:#27ae60;border:1px solid rgba(39,174,96,0.3)}
 .ot-bear{background:rgba(192,57,43,0.12);color:var(--red);border:1px solid var(--red-b)}
 .ot-neut{background:var(--bg3);color:var(--t2);border:1px solid var(--border2)}
-.ot-num{font-family:var(--data);font-size:12px;font-weight:600;color:var(--text);letter-spacing:0.02em}
-.ot-sub{font-family:var(--mono);font-size:9px;color:var(--t3);margin-top:2px}
-.ot-target-bull{font-family:var(--data);font-size:12px;font-weight:600;color:#27ae60;letter-spacing:0.02em}
-.ot-target-bear{font-family:var(--data);font-size:12px;font-weight:600;color:var(--red);letter-spacing:0.02em}
-.ot-target-neut{font-family:var(--data);font-size:12px;font-weight:500;color:var(--t2);letter-spacing:0.02em}
+.ot-num{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--text);letter-spacing:0.02em}
+.ot-sub{font-family:var(--sans);font-size:10px;color:var(--t3);margin-top:2px}
+.ot-target-bull{font-family:var(--sans);font-size:13px;font-weight:700;color:#27ae60;letter-spacing:0.02em}
+.ot-target-bear{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--red);letter-spacing:0.02em}
+.ot-target-neut{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--t2);letter-spacing:0.02em}
 .ot-bar-wrap{height:5px;background:var(--bg4);border-radius:99px;overflow:hidden;margin-bottom:5px;min-width:80px}
 .ot-bar-fill{height:100%;border-radius:99px;transition:width .4s}
 .ot-bar-bull-fill{background:#27ae60}
 .ot-bar-bear-fill{background:var(--red)}
 .ot-bar-neut-fill{background:var(--t3)}
 .ot-bar-labels{display:flex;justify-content:space-between}
-.ot-bar-lbl{font-family:var(--mono);font-size:9px;color:var(--t3)}
-.ot-bar-pct{font-family:var(--mono);font-size:9px;color:var(--t2);font-weight:500}
-.ot-timer-active{font-family:var(--data);font-size:11px;font-weight:600;color:var(--text)}
-.ot-timer-due{font-family:var(--data);font-size:11px;font-weight:600;color:var(--y)}
-.ot-timer-closed{font-family:var(--data);font-size:11px;color:var(--t2)}
-.ot-timer-sub{font-family:var(--mono);font-size:9px;color:var(--t3);margin-top:2px}
-.ot-thesis{font-size:11px;color:var(--t2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:100px;max-width:180px}
-.ot-dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:middle}
+.ot-bar-lbl{font-family:var(--sans);font-size:10px;color:var(--t3)}
+.ot-bar-pct{font-family:var(--sans);font-size:10px;color:var(--t2);font-weight:500}
+.ot-timer-active{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--text)}
+.ot-timer-due{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--y)}
+.ot-timer-closed{font-family:var(--sans);font-size:12px;color:var(--t2)}
+.ot-timer-sub{font-family:var(--sans);font-size:10px;color:var(--t3);margin-top:2px}
+.ot-thesis{font-size:12px;color:var(--t2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:100px;max-width:180px}
+.ot-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:middle}
 .ot-dot-green{background:#27ae60}
 .ot-dot-yellow{background:var(--y)}
 .ot-dot-gray{background:var(--t3)}
 .ot-admin-btns{display:flex;gap:5px;margin-top:6px}
-.ot-btn-edit{font-size:10px;background:var(--bg3);color:var(--t2);border:1px solid var(--border2);border-radius:5px;padding:3px 8px;cursor:pointer;transition:all .12s}
+.ot-btn-edit{font-size:11px;font-family:var(--sans);background:var(--bg3);color:var(--t2);border:1px solid var(--border2);border-radius:5px;padding:3px 8px;cursor:pointer;transition:all .12s}
 .ot-btn-edit:hover{border-color:var(--yb);color:var(--y)}
-.ot-btn-del{font-size:10px;background:var(--red-bg);color:var(--red);border:1px solid var(--red-b);border-radius:5px;padding:3px 8px;cursor:pointer;transition:all .12s}
+.ot-btn-del{font-size:11px;font-family:var(--sans);background:var(--red-bg);color:var(--red);border:1px solid var(--red-b);border-radius:5px;padding:3px 8px;cursor:pointer;transition:all .12s}
 .ot-btn-del:hover{background:rgba(192,57,43,0.2)}
-.ot-outcome-correct{font-family:var(--mono);font-size:9px;color:#27ae60;margin-top:3px}
-.ot-outcome-wrong{font-family:var(--mono);font-size:9px;color:var(--red);margin-top:3px}
-.ot-outcome-note{font-family:var(--mono);font-size:9px;color:var(--t2);margin-top:3px}
+.ot-outcome-correct{font-family:var(--sans);font-size:10px;font-weight:500;color:#27ae60;margin-top:3px}
+.ot-outcome-wrong{font-family:var(--sans);font-size:10px;font-weight:500;color:var(--red);margin-top:3px}
+.ot-outcome-note{font-family:var(--sans);font-size:10px;color:var(--t2);margin-top:3px}
 
 
 
 /* ══ NEWSLETTER ══ */
 .nl-wrap{padding:40px 24px;border-top:1px solid var(--border);background:var(--bg1)}
 .nl-inner{max-width:560px}
-.nl-tag{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--y);margin-bottom:10px}
+.nl-tag{font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--y);margin-bottom:10px}
 .nl-h{font-family:var(--serif);font-size:clamp(20px,3vw,28px);font-weight:800;color:var(--text);letter-spacing:-0.03em;margin-bottom:8px;line-height:1.1}
 .nl-sub{font-size:13px;color:var(--t2);margin-bottom:20px;line-height:1.6}
 .nl-cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.nl-cat{font-family:var(--mono);font-size:10px;color:var(--t2);background:var(--bg3);border:1px solid var(--border2);border-radius:5px;padding:5px 11px;cursor:pointer;transition:all .13s;-webkit-tap-highlight-color:transparent}
+.nl-cat{font-family:var(--sans);font-size:11px;font-weight:500;color:var(--t2);background:var(--bg3);border:1px solid var(--border2);border-radius:5px;padding:5px 11px;cursor:pointer;transition:all .13s;-webkit-tap-highlight-color:transparent}
 .nl-cat.sel{color:#000;background:var(--y);border-color:var(--y)}
 .nl-row{display:flex;gap:8px;flex-wrap:wrap}
 .nl-inp{font-size:13px;color:var(--text);background:var(--bg2);border:1px solid var(--border2);border-radius:9px;padding:10px 14px;outline:none;flex:1;min-width:200px;transition:border-color .15s}
@@ -95,27 +95,27 @@ button,input,select,textarea{font-family:var(--sans)}
 .nl-inp::placeholder{color:var(--t3)}
 .nl-btn{font-size:13px;font-weight:600;background:var(--y);color:#000;border:none;border-radius:9px;padding:10px 20px;cursor:pointer;transition:opacity .15s;white-space:nowrap}
 .nl-btn:hover{opacity:.85}
-.nl-note{font-family:var(--mono);font-size:10px;color:var(--t3);margin-top:8px}
+.nl-note{font-family:var(--sans);font-size:10px;color:var(--t3);margin-top:8px}
 
 /* ══ TAGS ══ */
-.tag-opt{font-family:var(--mono);font-size:10px;color:var(--t2);background:var(--bg3);border:1px solid var(--border2);border-radius:5px;padding:4px 10px;cursor:pointer;transition:all .13s;-webkit-tap-highlight-color:transparent}
+.tag-opt{font-family:var(--sans);font-size:11px;font-weight:500;color:var(--t2);background:var(--bg3);border:1px solid var(--border2);border-radius:5px;padding:4px 10px;cursor:pointer;transition:all .13s;-webkit-tap-highlight-color:transparent}
 .tag-opt.selected{color:#000;background:var(--y);border-color:var(--y)}
 
 
 /* ══ TRACKER DATA FONT ══ */
-.ot-level{font-family:var(--mono);font-size:11px;color:var(--text);letter-spacing:0.02em}
-.ot-level-sub{font-family:var(--mono);font-size:10px;color:var(--t2);margin-top:2px}
-.ot-thesis{font-size:12px;color:var(--text);line-height:1.55;opacity:1!important}
-.ot-timer{font-family:var(--mono);font-size:11px}
+.ot-level{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--text)}
+.ot-level-sub{font-family:var(--sans);font-size:10px;color:var(--t2);margin-top:2px}
+.ot-thesis{font-size:12px;color:var(--text);line-height:1.55;opacity:1!important;min-width:120px}
+.ot-timer{font-family:var(--sans);font-size:12px;font-weight:500}
 
 /* ══ TRACKER FILTERS ══ */
 .track-filters{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 16px}
-.tf-btn{font-family:var(--mono);font-size:9px;letter-spacing:0.07em;text-transform:uppercase;color:var(--t2);background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:5px 12px;cursor:pointer;transition:all .13s;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.tf-btn{font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--t2);background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:5px 12px;cursor:pointer;transition:all .13s;-webkit-tap-highlight-color:transparent;white-space:nowrap}
 .tf-btn:hover{color:var(--text);border-color:var(--border2)}
 .tf-btn.active{color:#000;background:var(--y);border-color:var(--y)}
 .tf-sep{width:1px;height:20px;background:var(--border);align-self:center}
 
-.report-tag{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:4px;border:1px solid var(--border2);color:var(--t2);background:var(--bg3);white-space:nowrap}
+.report-tag{font-family:var(--sans);font-size:10px;font-weight:500;padding:2px 7px;border-radius:4px;border:1px solid var(--border2);color:var(--t2);background:var(--bg3);white-space:nowrap}
 .report-tag.pinned{color:var(--y);border-color:var(--yb);background:var(--ys)}
 .report-tag.must-read{color:#27ae60;border-color:rgba(39,174,96,0.3);background:rgba(39,174,96,0.08)}
 .report-tag.high-conv{color:#e67e22;border-color:rgba(230,126,34,0.3);background:rgba(230,126,34,0.08)}
@@ -127,7 +127,7 @@ button,input,select,textarea{font-family:var(--sans)}
 .global-search-wrap{position:relative;display:block}
 .global-search-inp{font-family:var(--sans);font-size:12px;color:var(--text);background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:6px 10px;width:130px;outline:none;transition:all .2s}
 .global-search-inp:focus{width:200px;border-color:var(--yb);background:var(--bg3)}
-@media(max-width:600px){.global-search-inp{width:100px}.global-search-inp:focus{width:140px}}
+@media(max-width:700px){.global-search-inp{width:90px;padding:5px 8px 5px 26px;font-size:11px}.global-search-inp:focus{width:130px}}
 .global-search-inp::placeholder{color:var(--t3)}
 .global-search-results{position:absolute;top:calc(100% + 6px);right:0;width:320px;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:999;display:none;max-height:320px;overflow-y:auto}
 .global-search-results.show{display:block}
@@ -136,10 +136,10 @@ button,input,select,textarea{font-family:var(--sans)}
 .gs-result:hover{background:var(--bg3)}
 .gs-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
 .gs-info{flex:1;min-width:0}
-.gs-title{font-size:12px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gs-meta{font-family:var(--mono);font-size:9px;color:var(--t3);margin-top:2px}
+.gs-title{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-meta{font-family:var(--sans);font-size:10px;color:var(--t3);margin-top:2px}
 .gs-arrow{font-size:11px;color:var(--t3)}
-.gs-empty{padding:16px 14px;font-family:var(--mono);font-size:10px;color:var(--t3);text-align:center}
+.gs-empty{padding:16px 14px;font-family:var(--sans);font-size:11px;color:var(--t3);text-align:center}
 
 /* ══ LOGO MARK ══ */
 .lmark{background:var(--y);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -149,11 +149,12 @@ button,input,select,textarea{font-family:var(--sans)}
 .nav{
   position:fixed;top:0;left:0;right:0;z-index:300;
   height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;
-  padding:0 18px;
+  padding:0 14px;
   background:rgba(0,0,0,0.85);
   backdrop-filter:blur(20px) saturate(180%);
   -webkit-backdrop-filter:blur(20px) saturate(180%);
   border-bottom:1px solid var(--border);
+  gap:8px;
 }
 .nav-left{display:flex;align-items:center}
 .menu-btn{width:36px;height:36px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:8px;transition:background .15s;-webkit-tap-highlight-color:transparent}
@@ -163,21 +164,22 @@ button,input,select,textarea{font-family:var(--sans)}
 .menu-btn.open span:nth-child(2){opacity:0;transform:scaleX(0)}
 .menu-btn.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);background:var(--text)}
 
-.logo{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;flex-shrink:0}
 .logo .lmark{width:28px;height:28px;transition:box-shadow .25s}
 .logo:hover .lmark{box-shadow:0 0 12px rgba(232,185,35,0.4)}
 .logo .lmark svg{width:16px;height:16px}
 .logo-word{font-family:var(--serif);font-size:16px;font-weight:800;font-style:normal;color:var(--text);letter-spacing:-0.04em;line-height:1}
 .logo-word b{color:var(--y);font-style:normal}
 
-.nav-right{display:flex;align-items:center;gap:6px}
-.admin-badge{font-family:var(--mono);font-size:8px;letter-spacing:0.08em;text-transform:uppercase;color:var(--y);background:var(--ys);border:1px solid var(--yb);border-radius:4px;padding:2px 7px;display:none}
+.nav-right{display:flex;align-items:center;gap:4px;flex-shrink:1;min-width:0;overflow:hidden}
+.admin-badge{font-family:var(--sans);font-size:8px;letter-spacing:0.04em;text-transform:uppercase;color:var(--y);background:var(--ys);border:1px solid var(--yb);border-radius:4px;padding:2px 7px;display:none}
 .admin-badge.on{display:inline-block}
-.btn-nav-link{font-size:12px;font-weight:500;background:transparent;color:var(--t2);border:none;padding:6px 10px;cursor:pointer;transition:color .15s;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.btn-nav-link{font-size:13px;font-weight:500;background:transparent;color:var(--t2);border:none;padding:6px 10px;cursor:pointer;transition:color .15s;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+@media(max-width:700px){.btn-nav-link{display:none}}
 .btn-nav-link:hover{color:var(--y)}
-.btn-admin{font-size:12px;font-weight:500;background:transparent;color:var(--t2);border:1px solid var(--border2);border-radius:8px;padding:6px 11px;cursor:pointer;transition:all .15s;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.btn-admin{font-size:11px;font-weight:500;background:transparent;color:var(--t2);border:1px solid var(--border2);border-radius:8px;padding:5px 9px;cursor:pointer;transition:all .15s;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .btn-admin:hover{border-color:var(--yb);color:var(--text)}
-.btn-up-nav{font-size:12px;font-weight:600;background:var(--y);color:#000;border:none;border-radius:8px;padding:6px 14px;cursor:pointer;transition:opacity .15s;display:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.btn-up-nav{font-size:12px;font-weight:600;background:var(--y);color:#000;border:none;border-radius:8px;padding:6px 12px;cursor:pointer;transition:opacity .15s;display:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .btn-up-nav.on{display:inline-block}
 .btn-up-nav:hover{opacity:.85}
 
@@ -200,16 +202,16 @@ button,input,select,textarea{font-family:var(--sans)}
 .drawer-logo .lmark svg{width:13px;height:13px}
 .drawer-logo-word{font-family:var(--serif);font-size:14px;font-weight:800;font-style:normal;letter-spacing:-0.03em;color:var(--text)}
 .drawer-logo-word b{color:var(--y);font-style:normal}
-.drawer-sub{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3)}
+.drawer-sub{font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--t3)}
 .drawer-nav{padding:6px 0;flex:1;overflow-y:auto}
 .dnav-item{display:flex;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;border-left:2px solid transparent;transition:all .13s;-webkit-tap-highlight-color:transparent}
 .dnav-item:hover,.dnav-item:active{background:var(--bg2)}
 .dnav-item.active{background:var(--bg3);border-left-color:var(--y)}
 .dnav-ico{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .dnav-info{flex:1;min-width:0}
-.dnav-name{font-size:13px;font-weight:600;color:var(--t2);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dnav-name{font-size:14px;font-weight:600;color:var(--text);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dnav-item.active .dnav-name{color:var(--y)}
-.dnav-cnt{font-family:var(--mono);font-size:9px;color:var(--t3);margin-top:1px}
+.dnav-cnt{font-family:var(--sans);font-size:10px;color:var(--t3);margin-top:1px}
 /* 2-column grid for categories */
 .drawer-cats-grid{
   display:grid;grid-template-columns:1fr 1fr;
@@ -238,7 +240,7 @@ button,input,select,textarea{font-family:var(--sans)}
   margin-bottom:8px;flex-shrink:0;
 }
 .cat-card-name{
-  font-size:11px;font-weight:600;color:var(--t2);
+  font-size:13px;font-weight:600;color:var(--text);
   line-height:1.3;margin-bottom:4px;
   white-space:normal;overflow:hidden;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
@@ -246,14 +248,14 @@ button,input,select,textarea{font-family:var(--sans)}
 }
 .cat-card.active .cat-card-name{color:var(--y)}
 .cat-card-cnt{
-  font-family:var(--mono);font-size:9px;
+  font-family:var(--sans);font-size:10px;font-weight:500;
   color:#ffffff;
-  opacity:0.75;
+  opacity:0.85;
   letter-spacing:0.03em;
   margin-top:auto;
 }
 .d-sep{height:1px;background:var(--border);margin:5px 16px}
-.d-lbl{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3);padding:10px 16px 3px}
+.d-lbl{font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--t3);padding:10px 16px 3px}
 .drawer-foot{padding:12px 16px;border-top:1px solid var(--border)}
 .d-add-btn{width:100%;font-size:12px;font-weight:500;background:var(--bg3);color:var(--t2);border:1px solid var(--border2);border-radius:8px;padding:9px;cursor:pointer;transition:all .14s;display:none}
 .d-add-btn.on{display:block}
@@ -267,9 +269,9 @@ button,input,select,textarea{font-family:var(--sans)}
 /* ══ HOME ══ */
 .home-hero{padding:52px 24px 40px;max-width:820px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-.h-tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--y);margin-bottom:18px;opacity:0;animation:fadeUp .45s .05s ease both}
+.h-tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--y);margin-bottom:18px;opacity:0;animation:fadeUp .45s .05s ease both}
 .h-tag::before{content:'';width:16px;height:1px;background:var(--y);display:block}
-.home-h1{font-family:var(--serif);font-size:clamp(36px,5.5vw,68px);font-weight:800;font-style:normal;line-height:1.04;letter-spacing:-0.03em;color:var(--text);margin-bottom:20px;opacity:0;animation:fadeUp .5s .1s ease both}
+.home-h1{font-family:var(--serif);font-size:clamp(40px,5.5vw,72px);font-weight:800;font-style:normal;line-height:1.04;letter-spacing:-0.03em;color:var(--text);margin-bottom:20px;opacity:0;animation:fadeUp .5s .1s ease both}
 .home-h1 .gold{color:var(--y);font-style:normal}
 .home-obj{font-family:var(--sans);font-size:clamp(14px,1.5vw,16px);font-weight:400;font-style:normal;color:var(--t2);line-height:1.7;max-width:520px;border-left:2px solid var(--y);padding-left:16px;margin-bottom:32px;opacity:0;animation:fadeUp .5s .16s ease both}
 .home-obj em{color:var(--text);font-style:normal;font-weight:600}
@@ -286,7 +288,7 @@ button,input,select,textarea{font-family:var(--sans)}
 .hcard:hover,.hcard:active{background:var(--bg2)}
 .hcard-ico{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .hcard-name{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--text);line-height:1.2;letter-spacing:-0.01em}
-.hcard-cnt{font-family:var(--mono);font-size:9px;color:var(--t3)}
+.hcard-cnt{font-family:var(--sans);font-size:10px;color:var(--t3)}
 .hcard-arr{font-size:11px;color:var(--t3);margin-top:auto;transition:color .14s}
 .hcard:hover .hcard-arr{color:var(--y)}
 
@@ -294,16 +296,16 @@ button,input,select,textarea{font-family:var(--sans)}
 .sv-head{padding:32px 24px 22px;border-bottom:1px solid var(--border);animation:fadeUp .3s ease both}
 .sv-back{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:0.01em;color:var(--t3);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:5px;margin-bottom:14px;padding:0;transition:color .14s;-webkit-tap-highlight-color:transparent}
 .sv-back:hover{color:var(--y)}
-.sv-eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--y);margin-bottom:7px}
-.sv-h1{font-family:var(--serif);font-size:clamp(26px,4vw,44px);font-weight:800;font-style:normal;letter-spacing:-0.03em;color:var(--text);margin-bottom:8px;line-height:1.04}
-.sv-desc{font-size:13px;color:var(--t2);max-width:540px;line-height:1.65}
+.sv-eyebrow{font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--y);margin-bottom:7px}
+.sv-h1{font-family:var(--serif);font-size:clamp(28px,4vw,48px);font-weight:800;font-style:normal;letter-spacing:-0.03em;color:var(--text);margin-bottom:8px;line-height:1.04}
+.sv-desc{font-size:14px;color:var(--t2);max-width:600px;line-height:1.7}
 .sv-meta{margin-top:12px}
-.sv-badge{font-family:var(--mono);font-size:9px;color:var(--t3);background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:2px 8px}
+.sv-badge{font-family:var(--sans);font-size:10px;font-weight:500;color:var(--t3);background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:3px 9px}
 
 /* sub tabs */
 .sv-tabs{display:flex;gap:5px;padding:10px 24px;border-bottom:1px solid var(--border);overflow-x:auto;flex-shrink:0;position:sticky;top:var(--nav-h);z-index:10;background:var(--bg);-webkit-overflow-scrolling:touch}
 .sv-tabs::-webkit-scrollbar{display:none}
-.stab{font-family:var(--sans);font-size:11px;font-weight:500;color:var(--t3);background:var(--bg2);border:1px solid var(--border);border-radius:980px;padding:5px 12px;cursor:pointer;white-space:nowrap;transition:all .13s;-webkit-tap-highlight-color:transparent}
+.stab{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--t3);background:var(--bg2);border:1px solid var(--border);border-radius:980px;padding:5px 12px;cursor:pointer;white-space:nowrap;transition:all .13s;-webkit-tap-highlight-color:transparent}
 .stab:hover{color:var(--t2);border-color:var(--border2)}
 .stab.active{color:#000;background:var(--y);border-color:var(--y);font-weight:600}
 
@@ -312,7 +314,7 @@ button,input,select,textarea{font-family:var(--sans)}
 .tbl-wrap{padding:0 24px}
 
 /* Desktop table */
-.tbl-head{display:grid;grid-template-columns:110px 1fr 140px 80px 60px 80px;gap:12px;padding:10px 0 7px;font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:5}
+.tbl-head{display:grid;grid-template-columns:110px 1fr 140px 80px 60px 80px;gap:12px;padding:10px 0 7px;font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:5}
 .rrow{display:grid;grid-template-columns:110px 1fr 140px 80px 60px 80px;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);align-items:start;transition:all .12s}
 .rrow:hover{background:var(--bg2);padding-left:8px;padding-right:8px;border-radius:5px;border-color:transparent}
 
@@ -346,20 +348,20 @@ button,input,select,textarea{font-family:var(--sans)}
 }
 
 .r-ts{display:flex;flex-direction:column;gap:2px}
-.r-date{font-family:var(--mono);font-size:10px;color:var(--t2)}
-.r-time{font-family:var(--mono);font-size:9px;color:var(--t3)}
+.r-date{font-family:var(--sans);font-size:11px;font-weight:400;color:var(--t2)}
+.r-time{font-family:var(--sans);font-size:10px;color:var(--t3)}
 .r-main{}
-.r-title{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:2px;letter-spacing:-0.01em}
-.r-sub{font-family:var(--mono);font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:0.05em}
-.r-thesis{font-size:12px;color:var(--t2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
-.hz{font-family:var(--mono);font-size:9px;padding:3px 8px;border-radius:980px;border:1px solid;width:fit-content;letter-spacing:0.04em;text-transform:uppercase;white-space:nowrap}
+.r-title{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:2px;letter-spacing:-0.01em}
+.r-sub{font-family:var(--sans);font-size:10px;font-weight:500;color:var(--t2);letter-spacing:0.01em}
+.r-thesis{font-size:13px;color:var(--t2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55}
+.hz{font-family:var(--sans);font-size:10px;font-weight:500;padding:4px 9px;border-radius:980px;border:1px solid;width:fit-content;letter-spacing:0.02em;text-transform:uppercase;white-space:nowrap}
 .hz.short{border-color:rgba(192,57,43,.4);color:var(--red)}
 .hz.medium{border-color:rgba(230,126,34,.4);color:#e67e22}
 .hz.long{border-color:rgba(39,174,96,.4);color:var(--green)}
 .hz.hf{border-color:rgba(232,185,35,.4);color:var(--y)}
-.r-open-btn{font-family:var(--mono);font-size:10px;color:var(--y);text-decoration:none;padding:4px 9px;border:1px solid var(--yb);border-radius:6px;background:var(--ys);transition:background .13s;white-space:nowrap;cursor:pointer;display:inline-block;-webkit-tap-highlight-color:transparent}
+.r-open-btn{font-family:var(--sans);font-size:11px;font-weight:500;color:var(--y);text-decoration:none;padding:4px 9px;border:1px solid var(--yb);border-radius:6px;background:var(--ys);transition:background .13s;white-space:nowrap;cursor:pointer;display:inline-block;-webkit-tap-highlight-color:transparent}
 .r-open-btn:hover{background:var(--yh)}
-.nf{font-family:var(--mono);font-size:10px;color:var(--t3)}
+.nf{font-family:var(--sans);font-size:10px;color:var(--t3)}
 .r-actions{display:flex;align-items:center;gap:4px}
 .r-actions.hidden{display:none}
 .act-btn{width:28px;height:28px;border:1px solid var(--border2);background:var(--bg2);border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .13s;-webkit-tap-highlight-color:transparent}
@@ -376,13 +378,13 @@ button,input,select,textarea{font-family:var(--sans)}
 .loading-state{padding:40px 0;text-align:center}
 .loading-spin{width:24px;height:24px;border:2px solid var(--border);border-top-color:var(--y);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 12px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.loading-txt{font-family:var(--mono);font-size:10px;color:var(--t3);letter-spacing:0.06em}
+.loading-txt{font-family:var(--sans);font-size:10px;color:var(--t3);letter-spacing:0.06em}
 
 /* ══ COMMENT PANEL ══ */
 .cp{position:fixed;top:0;right:0;bottom:0;z-index:280;width:min(360px,92vw);background:var(--bg1);border-left:1px solid var(--border);transform:translateX(100%);transition:transform .32s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;padding-top:var(--nav-h)}
 .cp.open{transform:translateX(0)}
 .cp-head{padding:14px 16px 11px;border-bottom:1px solid var(--border);position:relative}
-.cp-lbl{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);margin-bottom:3px}
+.cp-lbl{font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--t3);margin-bottom:3px}
 .cp-rtitle{font-family:var(--serif);font-size:13px;font-style:italic;color:var(--text);line-height:1.3;padding-right:32px}
 .cp-close{position:absolute;top:12px;right:12px;width:26px;height:26px;border:1px solid var(--border2);background:var(--bg3);border-radius:6px;cursor:pointer;color:var(--t2);font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .13s;-webkit-tap-highlight-color:transparent}
 .cp-close:hover{border-color:var(--red-b);color:var(--red)}
@@ -390,7 +392,7 @@ button,input,select,textarea{font-family:var(--sans)}
 .cmt{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:10px 12px}
 .cmt-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:8px}
 .cmt-author{font-size:11px;font-weight:600;color:var(--text)}
-.cmt-ts{font-family:var(--mono);font-size:8px;color:var(--t3);white-space:nowrap}
+.cmt-ts{font-family:var(--sans);font-size:8px;color:var(--t3);white-space:nowrap}
 .cmt-txt{font-size:12px;color:var(--t2);line-height:1.55}
 .no-cmt{text-align:center;padding:28px 0;font-size:12px;color:var(--t3)}
 .cp-foot{padding:10px 16px;border-top:1px solid var(--border);flex-shrink:0}
@@ -409,7 +411,7 @@ body.modal-open{overflow:hidden}
 @keyframes mIn{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:none}}
 .modal-t{font-family:var(--serif);font-size:17px;font-weight:700;font-style:normal;letter-spacing:-0.02em;color:var(--text);margin-bottom:18px}
 .fl{display:flex;flex-direction:column;gap:12px}
-.lbl{display:block;font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);margin-bottom:4px}
+.lbl{display:block;font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--t3);margin-bottom:4px}
 .inp,.sel,.ta{width:100%;font-size:13px;color:var(--text);background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:10px 12px;outline:none;transition:border-color .14s;-webkit-appearance:none}
 .inp::placeholder{color:var(--t3)}
 .inp:focus,.sel:focus,.ta:focus{border-color:var(--y)}
@@ -422,7 +424,7 @@ body.modal-open{overflow:hidden}
 /* drive link box */
 .drive-box{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px}
 .drive-steps{background:var(--bg4);border-radius:8px;padding:10px 12px;margin-top:10px}
-.drive-steps-title{font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
+.drive-steps-title{font-family:var(--sans);font-size:10px;color:var(--t3);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px}
 .drive-steps-body{font-size:11px;color:var(--t2);line-height:1.8}
 .drive-steps-body span{color:var(--y);font-weight:500}
 .drive-steps-body strong{color:var(--text)}
@@ -437,7 +439,7 @@ body.modal-open{overflow:hidden}
 
 .smi{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border)}
 .smi-n{font-size:13px;color:var(--t2)}
-.rm{font-family:var(--mono);font-size:9px;color:var(--t3);background:none;border:1px solid var(--border);border-radius:5px;padding:3px 8px;cursor:pointer;transition:all .13s;text-transform:uppercase;letter-spacing:0.06em;-webkit-tap-highlight-color:transparent}
+.rm{font-family:var(--sans);font-size:10px;color:var(--t3);background:none;border:1px solid var(--border);border-radius:5px;padding:3px 8px;cursor:pointer;transition:all .13s;text-transform:uppercase;letter-spacing:0.06em;-webkit-tap-highlight-color:transparent}
 .rm:hover{color:var(--red);border-color:var(--red-b);background:var(--red-bg)}
 .add-row{display:flex;gap:7px;margin-top:10px}
 .add-row .inp{flex:1}
@@ -466,9 +468,9 @@ body.modal-open{overflow:hidden}
 .fb-word{font-family:var(--serif);font-size:14px;font-weight:800;font-style:normal;letter-spacing:-0.03em;color:var(--text)}
 .fb-word b{color:var(--y);font-style:normal}
 .footer-tagline{font-family:var(--sans);font-size:12px;font-style:normal;color:var(--t3);line-height:1.65}
-.fc-h{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3);margin-bottom:12px}
+.fc-h{font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--t3);margin-bottom:12px}
 .ci{display:flex;gap:8px;margin-bottom:10px;align-items:flex-start}
-.ci-l{font-family:var(--mono);font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:0.07em;min-width:38px;padding-top:2px}
+.ci-l{font-family:var(--sans);font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.07em;min-width:38px;padding-top:2px}
 .ci-v{font-size:12px;color:var(--t2);line-height:1.5}
 .ci-v a{color:var(--y);text-decoration:none}
 .ci-v a:hover{text-decoration:underline}
@@ -476,7 +478,7 @@ body.modal-open{overflow:hidden}
 .fl-btn{font-size:12px;color:var(--t2);background:none;border:none;cursor:pointer;text-align:left;padding:0;transition:color .13s;-webkit-tap-highlight-color:transparent}
 .fl-btn:hover{color:var(--y)}
 .footer-bottom{border-top:1px solid var(--border);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;max-width:820px}
-.fb-copy,.fb-disc{font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:0.04em}
+.fb-copy,.fb-disc{font-family:var(--sans);font-size:10px;color:var(--t3);letter-spacing:0.04em}
 
 /* ══ TOAST ══ */
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(60px);z-index:600;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:10px 16px;font-size:12px;color:var(--text);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.32,.72,0,1),opacity .28s;white-space:nowrap;max-width:90vw;text-align:center}
@@ -487,20 +489,20 @@ body.modal-open{overflow:hidden}
 
 <!-- NAV -->
 <nav class="nav">
-  <div class="nav-left">
+  <div class="nav-left" style="display:flex;align-items:center;gap:8px;flex-shrink:0">
     <button class="menu-btn" id="menu-btn" onclick="toggleDrawer()" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
+    <a class="logo" href="#" onclick="showHome();return false">
+      <div class="lmark" style="width:28px;height:28px">
+        <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+          <polyline points="2,15 9,3.5 16,15" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="5.5" y1="15" x2="16" y2="15" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="logo-word">Fin<b>.</b>Angle</span>
+    </a>
   </div>
-  <a class="logo" href="#" onclick="showHome();return false">
-    <div class="lmark" style="width:28px;height:28px">
-      <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
-        <polyline points="2,15 9,3.5 16,15" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="5.5" y1="15" x2="16" y2="15" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <span class="logo-word">Fin<b>.</b>Angle</span>
-  </a>
   <div class="nav-right">
     <div class="global-search-wrap" id="global-search-wrap" style="position:relative">
       <div style="position:relative;display:flex;align-items:center">
@@ -580,7 +582,7 @@ body.modal-open{overflow:hidden}
         <button class="cta-s" onclick="toggleDrawer()">Browse Research &rarr;</button>
       </div>
     </div>
-    <div id="home-stats" style="padding:0 24px;margin-bottom:6px;font-family:var(--mono);font-size:10px;color:var(--t3);letter-spacing:0.06em"></div>
+    <div id="home-stats" style="padding:0 24px;margin-bottom:6px;font-family:var(--sans);font-size:10px;color:var(--t3);letter-spacing:0.06em"></div>
 
 
     <!-- PINNED REPORTS -->
@@ -595,7 +597,7 @@ body.modal-open{overflow:hidden}
     <div style="padding:32px 24px 0">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
         <div style="font-family:var(--serif);font-size:18px;font-weight:700;color:var(--text);letter-spacing:-0.02em">Latest Research</div>
-        <button onclick="toggleDrawer()" style="font-family:var(--mono);font-size:10px;color:var(--y);background:none;border:none;cursor:pointer;letter-spacing:0.06em">VIEW ALL →</button>
+        <button onclick="toggleDrawer()" style="font-family:var(--sans);font-size:11px;font-weight:500;color:var(--y);background:none;border:none;cursor:pointer;letter-spacing:0.06em">VIEW ALL →</button>
       </div>
       <div id="latest-reports" style="display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden"></div>
     </div>
@@ -614,7 +616,7 @@ body.modal-open{overflow:hidden}
     <!-- NEWSLETTER STRIP -->
     <div style="padding:40px 24px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2)">
       <div style="max-width:560px">
-        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--y);margin-bottom:8px">Research Updates</div>
+        <div style="font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--y);margin-bottom:8px">Research Updates</div>
         <h3 style="font-family:var(--serif);font-size:20px;font-weight:700;color:var(--text);letter-spacing:-0.02em;margin-bottom:8px">Get notified when research is published.</h3>
         <p style="font-size:13px;color:var(--t2);margin-bottom:18px;line-height:1.65">Subscribe to specific categories and receive updates only for research you care about.</p>
         <button onclick="openNewsletterModal()" style="font-size:13px;font-weight:600;background:var(--y);color:#000;border:none;border-radius:8px;padding:10px 22px;cursor:pointer;transition:opacity .15s">Subscribe to Research →</button>
@@ -680,7 +682,7 @@ body.modal-open{overflow:hidden}
   <!-- ABOUT VIEW -->
   <div class="view" id="about-view">
     <div style="max-width:760px;padding:52px 24px 80px">
-      <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--y);margin-bottom:12px">About</div>
+      <div style="font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--y);margin-bottom:12px">About</div>
       <h1 style="font-family:var(--serif);font-size:clamp(32px,4.5vw,52px);font-weight:800;color:var(--text);letter-spacing:-0.03em;margin-bottom:24px;line-height:1.05">Rahul Yadav</h1>
 
       <!-- Profile card -->
@@ -690,9 +692,9 @@ body.modal-open{overflow:hidden}
           <div style="font-size:16px;font-weight:600;color:var(--text);margin-bottom:4px">MBA (Finance) · CFA L2 Cand.</div>
           <div style="font-size:13px;color:var(--t2);line-height:1.6">Independent Cross-Asset Market Analyst<br>finanglewithrahul@gmail.com · +91 84529 35769</div>
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-            <span style="font-family:var(--mono);font-size:9px;color:var(--y);border:1px solid var(--yb);background:var(--ys);padding:3px 10px;border-radius:4px">MBA · Finance</span>
-            <span style="font-family:var(--mono);font-size:9px;color:var(--y);border:1px solid var(--yb);background:var(--ys);padding:3px 10px;border-radius:4px">CFA L2 Cand.</span>
-            <span style="font-family:var(--mono);font-size:9px;color:var(--y);border:1px solid var(--yb);background:var(--ys);padding:3px 10px;border-radius:4px">Cross-Asset Research</span>
+            <span style="font-family:var(--sans);font-size:10px;font-weight:600;color:var(--y);border:1px solid var(--yb);background:var(--ys);padding:3px 10px;border-radius:4px">MBA · Finance</span>
+            <span style="font-family:var(--sans);font-size:10px;font-weight:600;color:var(--y);border:1px solid var(--yb);background:var(--ys);padding:3px 10px;border-radius:4px">CFA L2 Cand.</span>
+            <span style="font-family:var(--sans);font-size:10px;font-weight:600;color:var(--y);border:1px solid var(--yb);background:var(--ys);padding:3px 10px;border-radius:4px">Cross-Asset Research</span>
           </div>
         </div>
       </div>
@@ -703,30 +705,30 @@ body.modal-open{overflow:hidden}
       <!-- About sections -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px">
         <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px">
-          <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--y);margin-bottom:10px">Research Philosophy</div>
+          <div style="font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--y);margin-bottom:10px">Research Philosophy</div>
           <div style="font-size:13px;color:var(--t2);line-height:1.75">Every asset class is connected. Equities, bonds, currencies, and commodities do not move in isolation — they are part of one interconnected system. My research finds these connections before the market prices them in.</div>
         </div>
         <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px">
-          <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--y);margin-bottom:10px">Coverage</div>
+          <div style="font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--y);margin-bottom:10px">Coverage</div>
           <div style="font-size:13px;color:var(--t2);line-height:1.75">Equity · Fixed Income · Currency · Alternative Investment · Macro · Volatility & Liquidity · PE/VC · Risk Management — structured by time horizon from high frequency to long term.</div>
         </div>
         <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px">
-          <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--y);margin-bottom:10px">What Makes This Different</div>
+          <div style="font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--y);margin-bottom:10px">What Makes This Different</div>
           <div style="font-size:13px;color:var(--t2);line-height:1.75">Every report published here is tracked to its outcome. Views are marked Correct, Incorrect or Revised publicly. This is accountability most analysts avoid. I do it to keep myself honest and improve.</div>
         </div>
         <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px">
-          <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--y);margin-bottom:10px">Approach</div>
+          <div style="font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--y);margin-bottom:10px">Approach</div>
           <div style="font-size:13px;color:var(--t2);line-height:1.75">Reports are structured by data frequency — high frequency (daily/weekly), medium term (monthly/quarterly), and long term (annual/structural). Each report states a clear thesis with a defined time horizon.</div>
         </div>
       </div>
 
       <!-- Contact -->
       <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:22px">
-        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--y);margin-bottom:14px">Get in Touch</div>
+        <div style="font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--y);margin-bottom:14px">Get in Touch</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px">
-          <div><div style="font-family:var(--mono);font-size:9px;color:var(--t3);margin-bottom:3px">NAME</div><div style="font-size:14px;color:var(--text);font-weight:500">Rahul Yadav</div></div>
-          <div><div style="font-family:var(--mono);font-size:9px;color:var(--t3);margin-bottom:3px">PHONE</div><div style="font-size:14px;color:var(--text)"><a href="tel:+918452935769" style="color:var(--y);text-decoration:none">+91 84529 35769</a></div></div>
-          <div><div style="font-family:var(--mono);font-size:9px;color:var(--t3);margin-bottom:3px">EMAIL</div><div style="font-size:13px;color:var(--text)"><a href="mailto:finanglewithrahul@gmail.com" style="color:var(--y);text-decoration:none">finanglewithrahul@gmail.com</a></div></div>
+          <div><div style="font-family:var(--sans);font-size:10px;color:var(--t3);margin-bottom:3px">NAME</div><div style="font-size:14px;color:var(--text);font-weight:500">Rahul Yadav</div></div>
+          <div><div style="font-family:var(--sans);font-size:10px;color:var(--t3);margin-bottom:3px">PHONE</div><div style="font-size:14px;color:var(--text)"><a href="tel:+918452935769" style="color:var(--y);text-decoration:none">+91 84529 35769</a></div></div>
+          <div><div style="font-family:var(--sans);font-size:10px;color:var(--t3);margin-bottom:3px">EMAIL</div><div style="font-size:13px;color:var(--text)"><a href="mailto:finanglewithrahul@gmail.com" style="color:var(--y);text-decoration:none">finanglewithrahul@gmail.com</a></div></div>
         </div>
       </div>
     </div>
@@ -739,7 +741,7 @@ body.modal-open{overflow:hidden}
       <!-- Header -->
       <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:24px">
         <div>
-          <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--y);margin-bottom:8px">Market Outlook</div>
+          <div style="font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--y);margin-bottom:8px">Market Outlook</div>
           <h1 style="font-family:var(--serif);font-size:clamp(24px,3.5vw,40px);font-weight:800;color:var(--text);letter-spacing:-0.03em;margin-bottom:6px;line-height:1.05">Market Outlook</h1>
           <p style="font-size:12px;color:var(--t2);max-width:480px;line-height:1.65">Every market call published on Fin.Angle is tracked here. Admin adds calls — visitors can see all views, progress and outcomes publicly.</p>
         </div>
@@ -751,16 +753,53 @@ body.modal-open{overflow:hidden}
       <!-- Stats row -->
       <div id="track-stats" style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:24px"></div>
 
-      <!-- Filter tabs -->
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:20px">
-        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);margin-bottom:8px">Filter by Status</div>
-        <div style="display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;flex-wrap:wrap" id="track-filter-status"></div>
-        <div style="height:1px;background:var(--border);margin:10px 0"></div>
-        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);margin-bottom:8px">Filter by Asset Class</div>
-        <div style="display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;flex-wrap:wrap" id="track-filter-asset"></div>
-        <div style="height:1px;background:var(--border);margin:10px 0"></div>
-        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);margin-bottom:8px">Filter by Horizon</div>
-        <div style="display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;flex-wrap:wrap" id="track-filter-hz"></div>
+      <!-- Dropdown Filters -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:20px">
+        <div style="display:flex;align-items:center;gap:5px;margin-right:4px">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--t2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <span style="font-size:12px;color:var(--t2);font-weight:500">Filter</span>
+        </div>
+        <div style="position:relative">
+          <select id="dd-status" onchange="setTFS(this.value)" style="font-family:var(--sans);font-size:13px;font-weight:500;color:var(--text);background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:8px 32px 8px 12px;outline:none;cursor:pointer;-webkit-appearance:none;appearance:none">
+            <option value="all">All Status</option>
+            <option value="active">🟡 Active</option>
+            <option value="correct">✅ Correct</option>
+            <option value="incorrect">❌ Incorrect</option>
+            <option value="partial">🟠 Partial</option>
+            <option value="revised">🔄 Revised</option>
+          </select>
+          <svg style="position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--t3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div style="position:relative">
+          <select id="dd-asset" onchange="setTFA(this.value)" style="font-family:var(--sans);font-size:13px;font-weight:500;color:var(--text);background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:8px 32px 8px 12px;outline:none;cursor:pointer;-webkit-appearance:none;appearance:none">
+            <option value="all">All Assets</option>
+            <option>Equity</option>
+            <option>Macro</option>
+            <option>Fixed Income</option>
+            <option>Currency</option>
+            <option>Alternative Investment</option>
+            <option>Vol &amp; Liquidity</option>
+            <option>PE / VC</option>
+            <option>Risk Management</option>
+            <option>Others</option>
+          </select>
+          <svg style="position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--t3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div style="position:relative">
+          <select id="dd-hz" onchange="setTFH(this.value)" style="font-family:var(--sans);font-size:13px;font-weight:500;color:var(--text);background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:8px 32px 8px 12px;outline:none;cursor:pointer;-webkit-appearance:none;appearance:none">
+            <option value="all">All Horizons</option>
+            <option value="Short-term">Short-term</option>
+            <option value="Medium-term">Medium-term</option>
+            <option value="Long-term">Long-term</option>
+            <option value="High Frequency">High Frequency</option>
+          </select>
+          <svg style="position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--t3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <button id="clear-filters-btn" onclick="clearTrackFilters()" style="display:none;font-size:12px;font-weight:500;color:var(--red);background:var(--red-bg);border:1px solid var(--red-b);border-radius:8px;padding:8px 14px;cursor:pointer">✕ Clear</button>
+        <!-- Hidden for JS compatibility -->
+        <div id="track-filter-status" style="display:none"></div>
+        <div id="track-filter-asset" style="display:none"></div>
+        <div id="track-filter-hz" style="display:none"></div>
       </div>
 
       <!-- Outlook table -->
@@ -782,7 +821,7 @@ body.modal-open{overflow:hidden}
           <tbody id="track-list"></tbody>
         </table>
       </div>
-      <div id="track-empty" style="display:none;padding:48px 0;text-align:center;font-family:var(--mono);font-size:11px;color:var(--t3)">No calls recorded yet.</div>
+      <div id="track-empty" style="display:none;padding:48px 0;text-align:center;font-family:var(--sans);font-size:12px;font-weight:500;color:var(--t3)">No calls recorded yet.</div>
     </div>
   </div>
 
@@ -1067,6 +1106,11 @@ body.modal-open{overflow:hidden}
         <label class="lbl">Outcome Note (fill when closing)</label>
         <input class="inp" id="tr-note" placeholder="e.g. Gold hit $2400 in March 2025 — correct"/>
       </div>
+      <div>
+        <label class="lbl">Thesis / Report Link (optional)</label>
+        <input class="inp" id="tr-thesis-url" type="url" placeholder="https://drive.google.com/... or any link"/>
+        <div style="font-family:var(--sans);font-size:10px;color:var(--t3);margin-top:5px;line-height:1.6">Paste your Google Drive PDF link or any URL. Visitors can click "Read Thesis ↗" directly from the Outlook page to read your full rationale.</div>
+      </div>
     </div>
     <div class="ma">
       <button class="btn-c" onclick="closeTrackModal()">Cancel</button>
@@ -1325,7 +1369,7 @@ function renderHomeGrid(){
         <div style="width:34px;height:34px;border-radius:8px;background:${col}18;color:${col};display:flex;align-items:center;justify-content:center;flex-shrink:0">${ICONS[s]||''}</div>
         <div style="flex:1;min-width:0">
           <div style="font-size:13px;font-weight:600;color:var(--text);letter-spacing:-0.01em;line-height:1.2;margin-bottom:2px">${SLBL[s]||s}</div>
-          <div style="font-family:var(--mono);font-size:10px;color:#ffffff;opacity:0.6">${cnt} report${cnt!==1?'s':''}</div>
+          <div style="font-family:var(--sans);font-size:10px;color:#ffffff;opacity:0.6">${cnt} report${cnt!==1?'s':''}</div>
         </div>
         <div style="font-size:11px;color:var(--t3)">→</div>
       </button>`;
@@ -1714,10 +1758,10 @@ function renderPinnedReports(){
     const col = SCOL[r.sec]||'#888';
     return `<div style="background:var(--bg2);border:1px solid var(--yb);border-radius:10px;padding:16px;cursor:pointer;transition:background .13s;position:relative" onclick="goSection('${r.sec}')" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background='var(--bg2)'">
       <div style="position:absolute;top:12px;right:12px;font-size:13px">⭐</div>
-      <div style="font-family:var(--mono);font-size:9px;color:${col};letter-spacing:0.06em;margin-bottom:6px;text-transform:uppercase">${SLBL[r.sec]||r.sec}</div>
+      <div style="font-family:var(--sans);font-size:9px;color:${col};letter-spacing:0.06em;margin-bottom:6px;text-transform:uppercase">${SLBL[r.sec]||r.sec}</div>
       <div style="font-size:13px;font-weight:600;color:var(--text);letter-spacing:-0.01em;line-height:1.35;margin-bottom:5px;padding-right:20px">${r.title}</div>
       <div style="font-size:11px;color:var(--t2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${r.thesis||''}</div>
-      <div style="font-family:var(--mono);font-size:9px;color:var(--t3);margin-top:8px">${fmtDate(r.date)}</div>
+      <div style="font-family:var(--sans);font-size:10px;color:var(--t3);margin-top:8px">${fmtDate(r.date)}</div>
     </div>`;
   }).join('');
 }
@@ -1737,12 +1781,12 @@ function renderLatestReports(){
         return `<div onclick="goSection('${r.sec}')" style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:background .13s;position:relative" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background='var(--bg2)'">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
             <div style="width:7px;height:7px;border-radius:50%;background:${col};flex-shrink:0"></div>
-            <span style="font-family:var(--mono);font-size:9px;color:var(--t2)">${SLBL[r.sec]||r.sec} · ${r.sub}</span>
+            <span style="font-family:var(--sans);font-size:10px;color:var(--t2)">${SLBL[r.sec]||r.sec} · ${r.sub}</span>
             <span style="margin-left:auto;font-size:12px">📌</span>
           </div>
           <div style="font-size:13px;font-weight:600;color:var(--text);line-height:1.35;margin-bottom:6px;letter-spacing:-0.01em">${r.title}</div>
           <div style="font-size:11px;color:var(--t2);line-height:1.5">${r.thesis||''}</div>
-          <div style="font-family:var(--mono);font-size:9px;color:var(--t3);margin-top:8px">${fmtDate(r.date)}</div>
+          <div style="font-family:var(--sans);font-size:10px;color:var(--t3);margin-top:8px">${fmtDate(r.date)}</div>
         </div>`;
       }).join('');
     } else {
@@ -1755,7 +1799,7 @@ function renderLatestReports(){
   if(!el) return;
   const latest = [...reports].sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||'')).slice(0,3);
   if(!latest.length){
-    el.innerHTML='<div style="padding:20px 16px;font-family:var(--mono);font-size:10px;color:var(--t3);text-align:center">No reports yet</div>';
+    el.innerHTML='<div style="padding:20px 16px;font-family:var(--sans);font-size:10px;color:var(--t3);text-align:center">No reports yet</div>';
     return;
   }
   el.innerHTML = latest.map(r=>{
@@ -1765,9 +1809,9 @@ function renderLatestReports(){
       <div style="width:8px;height:8px;border-radius:50%;background:${col};flex-shrink:0"></div>
       <div style="flex:1;min-width:0">
         <div style="font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.01em">${r.title}</div>
-        <div style="font-family:var(--mono);font-size:9px;color:var(--t3);margin-top:2px">${SLBL[r.sec]||r.sec} · ${fmtDate(r.date)}</div>
+        <div style="font-family:var(--sans);font-size:10px;color:var(--t3);margin-top:2px">${SLBL[r.sec]||r.sec} · ${fmtDate(r.date)}</div>
       </div>
-      <div style="font-family:var(--mono);font-size:10px;color:var(--y);flex-shrink:0">→</div>
+      <div style="font-family:var(--sans);font-size:11px;font-weight:500;color:var(--y);flex-shrink:0">→</div>
     </div>`;
   }).join('');
 }
@@ -1856,8 +1900,8 @@ function renderTrackStats(){
   ];
   document.getElementById('track-stats').innerHTML = stats.map(s=>`
     <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 16px">
-      <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);margin-bottom:6px">${s.label}</div>
-      <div style="font-family:var(--mono);font-size:24px;font-weight:500;color:${s.color};line-height:1">${s.val}</div>
+      <div style="font-family:var(--sans);font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--t3);margin-bottom:6px">${s.label}</div>
+      <div style="font-family:var(--sans);font-size:24px;font-weight:500;color:${s.color};line-height:1">${s.val}</div>
     </div>`).join('');
 }
 
@@ -1877,9 +1921,33 @@ function renderFilterBar(){
   const hzEl = document.getElementById('track-filter-hz');
   if(hzEl) hzEl.innerHTML = horizons.map(h=>`<button class="tf-btn${trackFilterHz===h?' active':''}" onclick="setTFH('${h}')">${h==='all'?'All Horizons':h}</button>`).join('');
 }
-function setTFS(v){ trackFilterStatus=v; renderFilterBar(); renderTrackList(); }
-function setTFA(v){ trackFilterAsset=v; renderFilterBar(); renderTrackList(); }
-function setTFH(v){ trackFilterHz=v; renderFilterBar(); renderTrackList(); }
+function setTFS(v){
+  trackFilterStatus=v;
+  const dd=document.getElementById('dd-status'); if(dd) dd.value=v;
+  updateClearBtn(); renderFilterBar(); renderTrackList();
+}
+function setTFA(v){
+  trackFilterAsset=v;
+  const dd=document.getElementById('dd-asset'); if(dd) dd.value=v;
+  updateClearBtn(); renderFilterBar(); renderTrackList();
+}
+function setTFH(v){
+  trackFilterHz=v;
+  const dd=document.getElementById('dd-hz'); if(dd) dd.value=v;
+  updateClearBtn(); renderFilterBar(); renderTrackList();
+}
+function clearTrackFilters(){
+  trackFilterStatus='all'; trackFilterAsset='all'; trackFilterHz='all';
+  ['dd-status','dd-asset','dd-hz'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='all';});
+  updateClearBtn(); renderFilterBar(); renderTrackList();
+  showToast('Filters cleared');
+}
+function updateClearBtn(){
+  const btn=document.getElementById('clear-filters-btn');
+  if(!btn)return;
+  const active = trackFilterStatus!=='all'||trackFilterAsset!=='all'||trackFilterHz!=='all';
+  btn.style.display = active?'inline-block':'none';
+}
 
 function setTrackFilter(f){ trackFilter=f; renderFilterBar(); renderTrackList(); } // legacy
 
@@ -1983,7 +2051,10 @@ function renderTrackRow(c){
     </td>
     <td>
       <div class="ot-thesis">${c.thesis||'—'}</div>
-      ${c.linked_report?`<div style="margin-top:5px"><a href="#" onclick="openLinkedReport('${c.id}')" style="font-family:var(--mono);font-size:9px;color:var(--y);text-decoration:none;border:1px solid var(--yb);background:var(--ys);padding:2px 8px;border-radius:4px">View Report ↗</a></div>`:''}
+      <div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap">
+        ${c.thesis_url?`<a href="${c.thesis_url}" target="_blank" rel="noopener" style="font-family:var(--sans);font-size:10px;font-weight:600;color:var(--y);text-decoration:none;border:1px solid var(--yb);background:var(--ys);padding:2px 8px;border-radius:4px;white-space:nowrap">📄 Read Thesis ↗</a>`:''}
+        ${c.linked_report?`<a href="#" onclick="openLinkedReport('${c.id}')" style="font-family:var(--sans);font-size:10px;font-weight:600;color:var(--y);text-decoration:none;border:1px solid var(--yb);background:var(--ys);padding:2px 8px;border-radius:4px;white-space:nowrap">View Report ↗</a>`:''}
+      </div>
     </td>
     ${adminBtns}
   </tr>`;
@@ -2000,6 +2071,7 @@ function openTrackModal(id){
       document.getElementById('tr-title').value = c.title||'';
       document.getElementById('tr-thesis').value = c.thesis||'';
       document.getElementById('tr-note').value = c.note||'';
+    const thu=document.getElementById('tr-thesis-url'); if(thu) thu.value=c.thesis_url||'';
       document.getElementById('tr-date').value = c.date||'';
       document.getElementById('tr-target').value = c.target||'';
       document.getElementById('tr-asset').value = c.asset||'Equity';
@@ -2012,7 +2084,7 @@ function openTrackModal(id){
       document.getElementById('tr-stop').value = c.stop_loss||'';
     }
   } else {
-    ['tr-title','tr-note','tr-entry','tr-current','tr-target-level','tr-stop'].forEach(i=>document.getElementById(i).value='');
+    ['tr-title','tr-note','tr-entry','tr-current','tr-target-level','tr-stop','tr-thesis-url'].forEach(i=>{const e=document.getElementById(i);if(e)e.value='';});
     document.getElementById('tr-thesis').value='';
     document.getElementById('tr-date').value = new Date().toISOString().split('T')[0];
     document.getElementById('tr-target').value='';
@@ -2061,6 +2133,7 @@ async function saveTrackCall(){
     id: editingTrackId||('tc'+Date.now()),
     title:t,
     thesis:(document.getElementById('tr-thesis').value||'').trim(),
+    thesis_url:(document.getElementById('tr-thesis-url')?.value||'').trim()||null,
     note:(document.getElementById('tr-note').value||'').trim(),
     date:document.getElementById('tr-date').value,
     target:document.getElementById('tr-target').value||null,
@@ -2204,25 +2277,25 @@ function openAnalytics(){
   document.getElementById('analytics-content').innerHTML = `
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px">
       <div style="background:var(--bg3);border-radius:8px;padding:14px">
-        <div style="font-family:var(--mono);font-size:9px;color:var(--t3);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.08em">Today</div>
+        <div style="font-family:var(--sans);font-size:10px;color:var(--t3);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.04em">Today</div>
         <div style="font-size:24px;font-weight:600;color:var(--y)">${a.today}</div>
-        <div style="font-family:var(--mono);font-size:10px;color:var(--t3);margin-top:2px">page views</div>
+        <div style="font-family:var(--sans);font-size:10px;color:var(--t3);margin-top:2px">page views</div>
       </div>
       <div style="background:var(--bg3);border-radius:8px;padding:14px">
-        <div style="font-family:var(--mono);font-size:9px;color:var(--t3);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.08em">Last 7 days</div>
+        <div style="font-family:var(--sans);font-size:10px;color:var(--t3);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.04em">Last 7 days</div>
         <div style="font-size:24px;font-weight:600;color:var(--text)">${a.week}</div>
-        <div style="font-family:var(--mono);font-size:10px;color:var(--t3);margin-top:2px">page views</div>
+        <div style="font-family:var(--sans);font-size:10px;color:var(--t3);margin-top:2px">page views</div>
       </div>
     </div>
     <div style="background:var(--bg3);border-radius:8px;padding:14px;margin-bottom:10px">
-      <div style="font-family:var(--mono);font-size:9px;color:var(--t3);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.08em">Most viewed sections</div>
+      <div style="font-family:var(--sans);font-size:10px;color:var(--t3);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em">Most viewed sections</div>
       ${Object.entries(a.sections).sort((x,y)=>y[1]-x[1]).slice(0,5).map(([sec,cnt])=>`
         <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)">
           <span style="font-size:12px;color:var(--text)">${SLBL[sec]||sec}</span>
-          <span style="font-family:var(--mono);font-size:11px;color:var(--y)">${cnt}</span>
+          <span style="font-family:var(--sans);font-size:12px;font-weight:500;color:var(--y)">${cnt}</span>
         </div>`).join('')}
     </div>
-    <div style="font-family:var(--mono);font-size:9px;color:var(--t3);line-height:1.6">Analytics are tracked locally in your browser. They reset if browser data is cleared. For full analytics, integrate Google Analytics.</div>
+    <div style="font-family:var(--sans);font-size:10px;color:var(--t3);line-height:1.6">Analytics are tracked locally in your browser. They reset if browser data is cleared. For full analytics, integrate Google Analytics.</div>
   `;
   document.getElementById('analytics-bd').classList.add('open');
   document.body.classList.add('modal-open');
@@ -2425,12 +2498,12 @@ function showAnalyticsBanner(){
   if(existing) existing.remove();
   const div = document.createElement('div');
   div.id = 'analytics-banner';
-  div.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:400;background:var(--bg2);border:1px solid var(--yb);border-radius:10px;padding:12px 16px;font-family:var(--mono);font-size:10px;color:var(--t2);line-height:1.8;box-shadow:0 4px 16px rgba(0,0,0,.5)';
-  div.innerHTML = `<div style="font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--y);margin-bottom:6px">Analytics (Admin)</div>
+  div.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:400;background:var(--bg2);border:1px solid var(--yb);border-radius:10px;padding:12px 16px;font-family:var(--sans);font-size:11px;color:var(--t2);line-height:1.8;box-shadow:0 4px 16px rgba(0,0,0,.5)';
+  div.innerHTML = `<div style="font-size:9px;letter-spacing:0.04em;text-transform:uppercase;color:var(--y);margin-bottom:6px">Analytics (Admin)</div>
     <div>Today: <span style="color:var(--text)">${a.todayViews} views</span></div>
     <div>This week: <span style="color:var(--text)">${a.weekTotal} views</span></div>
     <div>Top section: <span style="color:var(--text)">${a.topSection}</span></div>
-    <button onclick="this.parentElement.remove()" style="margin-top:8px;font-size:9px;color:var(--t3);background:none;border:none;cursor:pointer;letter-spacing:0.06em;text-transform:uppercase">Close</button>`;
+    <button onclick="this.parentElement.remove()" style="margin-top:8px;font-size:9px;color:var(--t3);background:none;border:none;cursor:pointer;letter-spacing:0.04em;text-transform:uppercase">Close</button>`;
   document.body.appendChild(div);
 }
 
